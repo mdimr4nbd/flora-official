@@ -1,4 +1,4 @@
-document.documentElement.classList.add('js')
+document.documentElement.classList.add('js');
 (function(){
       // পপআপ মোডাল ওপেন ও ক্লোজ
       var sheet=document.getElementById('sheet'),panel=document.getElementById('panel'),lastFocus=null;
@@ -275,7 +275,7 @@ document.documentElement.classList.add('js')
       // ব্যাকগ্রাউন্ড পার্টিকেল অ্যানিমেশন
       var cv=document.getElementById('fx'),cx=cv.getContext&&(cv.getContext('2d',{alpha:true,desynchronized:true})||cv.getContext('2d'));
       if(!cx||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-      var W,H,D=Math.min(devicePixelRatio||1,2),P=[],rafId=0,TOTAL=8,lastTime=0,SPEED=85;
+      var W,H,D=Math.min(devicePixelRatio||1,1.25),P=[],rafId=0,TOTAL=5,lastTime=0,SPEED=65;
       function size(){W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0)}
       size();addEventListener('resize',size,{passive:true});
       function spawn(p,idx,total,first){
