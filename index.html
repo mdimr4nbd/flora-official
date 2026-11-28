@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
+<title>FLORA OFFICIAL</title>
+<meta name="description" content="Official links, services, gaming gear and direct contact for FLORA OFFICIAL.">
+<meta name="theme-color" content="#15082d">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&family=Orbitron:wght@600;700;800&family=Rubik+Wet+Paint&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&family=Orbitron:wght@600;700;800&family=Rubik+Wet+Paint&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="grid" aria-hidden="true"></div>
+<div class="fleece" aria-hidden="true"></div>
+​<header class="bar">
+<div class="bar-in">
+<a class="avatar" href="#top" aria-label="Home">
+<svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+<circle cx="18" cy="18" r="14" stroke="#824fe0" stroke-opacity=".28" stroke-width="1"/>
+<circle cx="18" cy="18" r="13.5" stroke="#bfabe3" stroke-opacity=".55" stroke-width="1.3" stroke-dasharray="1.2 3.2" stroke-linecap="round"/>
+</svg>
+</a>
+<div class="who"><b>FLORA OFFICIAL</b></div>
+<button class="theme-btn" id="themeBtn" type="button" aria-label="Change Theme" title="Change Theme">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/>
+<path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
+</svg>
+</button>
+</div>
+</header>
+​<main id="top">
+<div class="glow" aria-hidden="true"></div>
+​<!-- Hero Profile Section -->
+<section class="p-hero" aria-label="Profile">
+<div class="p-ring">
+<svg viewBox="0 0 140 140" fill="none" aria-hidden="true">
+<circle cx="70" cy="70" r="64" stroke="#824fe0" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="3 6"/>
+<path d="M70 6 A64 64 0 0 1 134 70" stroke="#9b72e4" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M70 134 A64 64 0 0 1 6 70" stroke="#6d31db" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
+<div class="p-pic">
+<svg class="p-dots" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+<circle cx="48" cy="48" r="41" stroke="#bfabe3" stroke-opacity=".65" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+</svg>
+</div>
+</div>
+<h1 class="p-title">FLORA OFFICIAL</h1>
+<p class="p-sub">Contact me to build your dream website!</p>
+</section>
+​<!-- Mini Music Player -->
+<div class="player-card" aria-label="Audio Player">
+<div class="player-song-head">
+<div class="player-song-title"><span class="player-song-dot"></span><span id="pTitle">First Song Name</span></div>
+<span class="player-song-time" id="pTime">0:20 / 2:45</span>
+</div>
+<div class="player-prog-wrap" id="pTrack" role="slider" aria-label="Song Progress" tabindex="0">
+<div class="player-track"><div class="player-fill" id="pFill"></div></div>
+</div>
+<div class="player-row">
+<div class="p-side-left">
+<div class="p-vol-box">
+<button class="p-btn vol" type="button" id="pMute" aria-label="Mute">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+</button>
+<div class="p-vol-track" id="pVolTrack" role="slider" aria-label="Volume" tabindex="0">
+<div class="p-vol-fill" id="pVolFill"></div>
+</div>
+</div>
+<button class="p-btn" type="button" id="pBack5" aria-label="Rewind 5 seconds">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+<text x="12" y="15.2" text-anchor="middle" fill="currentColor" stroke="none" font-size="7.5" font-weight="700" font-family="Exo 2,sans-serif">5</text>
+</svg>
+</button>
+</div>
+<button class="p-btn play" type="button" id="pPlay" aria-label="Play">
+<svg id="pPlayIc" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+</button>
+<div class="p-side-right">
+<button class="p-btn" type="button" id="pFwd5" aria-label="Forward 5 seconds">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
+<text x="12" y="15.2" text-anchor="middle" fill="currentColor" stroke="none" font-size="7.5" font-weight="700" font-family="Exo 2,sans-serif">5</text>
+</svg>
+</button>
+<button class="p-speed" type="button" id="pSpeed" aria-label="Playback Speed">1x</button>
+<button class="p-loop" type="button" id="pLoop" aria-label="Repeat">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+</button>
+</div>
+</div>
+</div>
+​<!-- Quick Action Pill Buttons -->
+<div class="p-pills-3">
+<button class="p-pill active" type="button" data-service="messenger" style="--c:#0084FF">
+<i><svg viewBox="0 0 24 24" fill="#0084FF"><path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17.16.13.26.35.27.57l.05 1.78c.04.57.61.94 1.13.71l1.98-.87c.17-.08.36-.1.55-.06.91.25 1.87.38 2.88.38 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm5.89 7.46l-2.88 4.57c-.46.73-1.44.91-2.13.39l-2.29-1.72a.6.6 0 0 0-.72 0l-3.09 2.35c-.41.31-.95-.18-.67-.62l2.88-4.57c.46-.73 1.44-.91 2.13-.39l2.29 1.72c.21.16.51.16.72 0l3.09-2.35c.41-.31.95.18.67.62z"/></svg></i>
+<span>Messenger</span>
+</button>
+<button class="p-pill" type="button" data-service="whatsapp" style="--c:#25D366">
+<i><svg viewBox="0 0 24 24" fill="#25D366"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg></i>
+<span>WhatsApp</span>
+</button>
+<button class="p-pill" type="button" data-service="telegram" style="--c:#229ED9">
+<i><svg viewBox="0 0 24 24" fill="#229ED9"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg></i>
+<span>Telegram</span>
+</button>
+</div>
+​<!-- Featured Service Card -->
+<div class="topup-box" id="serviceCard" aria-label="Featured Service" style="--c:#0084FF">
+<div class="topup-top">
+<div class="topup-ic" id="srvIcon">
+<svg viewBox="0 0 24 24" fill="#0084FF"><path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17.16.13.26.35.27.57l.05 1.78c.04.57.61.94 1.13.71l1.98-.87c.17-.08.36-.1.55-.06.91.25 1.87.38 2.88.38 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm5.89 7.46l-2.88 4.57c-.46.73-1.44.91-2.13.39l-2.29-1.72a.6.6 0 0 0-.72 0l-3.09 2.35c-.41.31-.95-.18-.67-.62l2.88-4.57c.46-.73 1.44-.91 2.13-.39l2.29 1.72c.21.16.51.16.72 0l3.09-2.35c.41-.31.95.18.67.62z"/></svg>
+</div>
+<div class="topup-meta">
+<b id="srvTitle">Messenger Direct</b>
+<small id="srvSub">Facebook Messenger · Fast Chat</small>
+</div>
+<span class="live-tag" id="srvTag">Online</span>
+</div>
+<p class="topup-desc" id="srvDesc">Reach out directly on Messenger for quick inquiries, order updates, and custom project discussions.</p>
+<a class="topup-cta" id="srvCta" href="https://m.me/" target="_blank" rel="noopener">
+<span id="srvBtnText">Chat on Messenger</span>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+</a>
+</div>
+​<!-- Official Channels & Links -->
+<h2 class="sec-cap">OFFICIAL CHANNELS & LINKS</h2>
+<section class="wa-widget" aria-label="Official Channels">
+<div class="wa-head">
+<div class="wa-av">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+</div>
+<div class="wa-info">
+<b>FLORA OFFICIAL</b>
+<small>Official Links & Direct Support</small>
+</div>
+<span class="wa-pill">ONLINE</span>
+</div>
+<div class="wa-body">
+<div class="wa-bubble">
+Assalamu Alaikum! Connect with my official social channels below or send a quick message directly.
+<span>Verified  ·  24/7</span>
+</div>
+<div class="ch-list">
+<a class="ch-row" style="--c:#1DA1F2" href="https://twitter.com/" target="_blank" rel="noopener">
+<div class="ch-ic">
+<span class="ch-ring-line" aria-hidden="true"></span>
+<svg viewBox="0 0 24 24" fill="#1DA1F2"><path d="M22 5.9a8.2 8.2 0 0 1-2.4.7 4.1 4.1 0 0 0 1.8-2.3 8.2 8.2 0 0 1-2.6 1 4.1 4.1 0 0 0-7 3.7A11.6 11.6 0 0 1 3.4 4.7a4.1 4.1 0 0 0 1.3 5.5 4.1 4.1 0 0 1-1.9-.5v.1a4.1 4.1 0 0 0 3.3 4 4.1 4.1 0 0 1-1.8.1 4.1 4.1 0 0 0 3.8 2.8A8.2 8.2 0 0 1 2 18.4 11.6 11.6 0 0 0 8.3 20c7.5 0 11.7-6.3 11.7-11.7v-.5A8.4 8.4 0 0 0 22 5.9z"/></svg>
+</div>
+<div class="ch-tx"><b>Follow Me Twitter</b><small>Tweets & Updates</small></div>
+<span class="ch-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></span>
+</a>
+<a class="ch-row" style="--c:#e5dcf7" href="https://github.com/" target="_blank" rel="noopener">
+<div class="ch-ic">
+<span class="ch-ring-line" aria-hidden="true"></span>
+<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.8 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.3 4.6-4.6 4.9.4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>
+</div>
+<div class="ch-tx"><b>Follow Me GitHub</b><small>Open Source & Repositories</small></div>
+<span class="ch-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></span>
+</a>
+<a class="ch-row" style="--c:#FF0000" href="https://youtube.com/" target="_blank" rel="noopener">
+<div class="ch-ic">
+<span class="ch-ring-line" aria-hidden="true"></span>
+<svg viewBox="0 0 24 24" fill="#FF0000"><path d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.8 4.7 12 4.7 12 4.7s-6.8 0-8.5.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 4.8 2.8 2.8 0 0 0 2 2c1.7.5 8.5.5 8.5.5s6.8 0 8.5-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-4.8zM9.8 15.1V8.9l5.5 3.1-5.5 3.1z"/></svg>
+</div>
+<div class="ch-tx"><b>Follow Me YouTube</b><small>Tutorials & Showcases</small></div>
+<span class="ch-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></span>
+</a>
+<a class="ch-row" style="--c:#1877F2" href="https://facebook.com/" target="_blank" rel="noopener">
+<div class="ch-ic">
+<span class="ch-ring-line" aria-hidden="true"></span>
+<svg viewBox="0 0 24 24" fill="#1877F2"><path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.6c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.4H7.5v3.2h2.7V21h3.3z"/></svg>
+</div>
+<div class="ch-tx"><b>Follow Me Facebook</b><small>Community & Highlights</small></div>
+<span class="ch-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></span>
+</a>
+<a class="ch-row" style="--c:#E1306C" href="https://instagram.com/" target="_blank" rel="noopener">
+<div class="ch-ic ig-app">
+<span class="ch-ring-line" aria-hidden="true"></span>
+<svg viewBox="0 0 24 24" fill="none">
+<defs>
+<linearGradient id="igLogoGrad" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#f09433"/>
+<stop offset="30%" stop-color="#e6683c"/>
+<stop offset="60%" stop-color="#dc2743"/>
+<stop offset="85%" stop-color="#cc2366"/>
+<stop offset="100%" stop-color="#bc1888"/>
+</linearGradient>
+</defs>
+<rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="url(#igLogoGrad)" stroke-width="2.2"/>
+<circle cx="12" cy="12" r="4.2" stroke="url(#igLogoGrad)" stroke-width="2.2"/>
+<circle cx="17.5" cy="6.5" r="1.35" fill="#f09433"/>
+</svg>
+</div>
+<div class="ch-tx"><b>Follow Me Instagram</b><small>Photos & Stories</small></div>
+<span class="ch-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></span>
+</a>
+</div>
+</div>
+<form class="wa-foot" id="waQuickForm">
+<input class="wa-input" id="waQuickMsg" type="text" placeholder="Type a message to WhatsApp..." autocomplete="off">
+<button class="wa-send" type="submit" aria-label="Send on WhatsApp">
+<svg viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+</button>
+</form>
+</section>
+​<!-- Official Video -->
+<a class="video" href="#official-video" data-title="Official Video" data-desc="Watch the latest showcase, tutorial highlights, and behind-the-scenes clips from FLORA OFFICIAL." data-cta="Watch on YouTube" data-url="https://youtube.com/">
+<div class="disc">
+<svg viewBox="0 0 92 92" fill="none" aria-hidden="true">
+<circle cx="46" cy="46" r="40" stroke="#7c46de" stroke-opacity=".28" stroke-width="3"/>
+<circle class="arc" cx="46" cy="46" r="40" stroke="#a885e9" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="70 190" style="transform-origin:46px 46px"/>
+<defs><path id="ring" d="M46 46m-30 0a30 30 0 1 1 60 0a30 30 0 1 1-60 0"/></defs>
+<text class="txt" fill="#9c74e6" fill-opacity=".65" font-size="6.4" font-family="Orbitron,sans-serif" letter-spacing="2.3" style="transform-origin:46px 46px">
+<textPath href="#ring">OFFICIAL VIDEO · PLAY ·</textPath>
+</text>
+</svg>
+<div class="play">
+<svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
+</div>
+</div>
+<div class="tx">
+<em>WATCH NOW</em>
+<b>Official Video</b>
+<small>Tap to watch on YouTube</small>
+</div>
+</a>
+​<!-- Live Code Showcase -->
+<section class="code" aria-label="Source snippet">
+<div class="code-h"><i></i><i></i><i></i><span>FLORA.TSX</span></div>
+<div class="code-view">
+<div class="code-track">
+<pre><span class="l"> 1</span><span class="k">import</span> { createStudio } <span class="k">from</span> <span class="s">'@flora/core'</span>;
+<span class="l"> 2</span>
+<span class="l"> 3</span><span class="k">const</span> flora = createStudio({
+<span class="l"> 4</span>  brand: <span class="s">'FLORA OFFICIAL'</span>,
+<span class="l"> 5</span>  services: [<span class="s">'Top-Up'</span>, <span class="s">'Web Design'</span>, <span class="s">'24/7 Support'</span>],
+<span class="l"> 6</span>  uptime: <span class="b">'99.9%'</span>,
+<span class="l"> 7</span>});
+<span class="l"> 8</span>
+<span class="l"> 9</span><span class="k">export async function</span> launchDreamSite(client) {
+<span class="l">10</span>  <span class="k">const</span> build = <span class="k">await</span> flora.deploy(client);
+<span class="l">11</span>  <span class="k">return</span> { status: <span class="s">'LIVE'</span>, speed: <span class="b">'120fps'</span>, build };
+<span class="l">12</span>}</pre>
+<pre aria-hidden="true"><span class="l"> 1</span><span class="k">import</span> { createStudio } <span class="k">from</span> <span class="s">'@flora/core'</span>;
+<span class="l"> 2</span>
+<span class="l"> 3</span><span class="k">const</span> flora = createStudio({
+<span class="l"> 4</span>  brand: <span class="s">'FLORA OFFICIAL'</span>,
+<span class="l"> 5</span>  services: [<span class="s">'Top-Up'</span>, <span class="s">'Web Design'</span>, <span class="s">'24/7 Support'</span>],
+<span class="l"> 6</span>  uptime: <span class="b">'99.9%'</span>,
+<span class="l"> 7</span>});
+<span class="l"> 8</span>
+<span class="l"> 9</span><span class="k">export async function</span> launchDreamSite(client) {
+<span class="l">10</span>  <span class="k">const</span> build = <span class="k">await</span> flora.deploy(client);
+<span class="l">11</span>  <span class="k">return</span> { status: <span class="s">'LIVE'</span>, speed: <span class="b">'120fps'</span>, build };
+<span class="l">12</span>}</pre>
+</div>
+</div>
+</section>
+​<!-- Gaming Gear & Setup -->
+<h2 class="gear-head">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="6"/></svg>
+<span>GAMING GEAR & SETUP</span>
+</h2>
+<section class="gear-grid" aria-label="Gaming Gear and Setup">
+<div class="gear-card">
+<div class="gear-top">
+<div class="gear-ic">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+</div>
+<span class="gear-badge">DISPLAY</span>
+</div>
+<div class="gear-item">
+<b>240Hz Pro Monitor</b>
+<small>1ms Fast IPS · Zero Motion Blur</small>
+</div>
+</div>
+<div class="gear-card">
+<div class="gear-top">
+<div class="gear-ic">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="6"/><line x1="12" y1="6" x2="12" y2="10"/></svg>
+</div>
+<span class="gear-badge">PRECISION</span>
+</div>
+<div class="gear-item">
+<b>Ultralight Wireless</b>
+<small>26K DPI Optical · 58g Frame</small>
+</div>
+</div>
+<div class="gear-card">
+<div class="gear-top">
+<div class="gear-ic">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+</div>
+<span class="gear-badge">AUDIO</span>
+</div>
+<div class="gear-item">
+<b>7.1 Studio Headset</b>
+<small>Spatial Footstep Tracking</small>
+</div>
+</div>
+<div class="gear-card">
+<div class="gear-top">
+<div class="gear-ic">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+</div>
+<span class="gear-badge">MOBILE</span>
+</div>
+<div class="gear-item">
+<b>Flagship Gaming Phone</b>
+<small>120 FPS Ultra · Liquid Cooling</small>
+</div>
+</div>
+</section>
+</main>
+​<footer>
+<span>© 2026 FLORA OFFICIAL · ALL RIGHTS RESERVED</span>
+<span>CRAFTED WITH PRECISION</span>
+</footer>
+​<!-- Bottom / Modal Sheet -->
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true">
+<div class="scrim" data-close></div>
+<div class="panel" id="panel"></div>
+</div>
+​<script src="script.js"></script>
+</body>
+</html>
