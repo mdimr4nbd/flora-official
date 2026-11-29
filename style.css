@@ -206,24 +206,16 @@ button { font: inherit; color: inherit; }
   box-shadow: 0 0 12px rgba(143, 98, 227, .5);
 }
 
-/* ছোট হেডার লোগো (নিচে নামানো পজিশন) */
-.avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
-  display: block;
-  transform: translateY(-2px) scale(1.06);
-}
-
-/* বড় প্রোফাইল লোগো (উপরে তোলা পজিশন) */
+/* হেডার ও প্রোফাইল লোগো (একদম সেন্টার ও পারফেক্ট ফ্রেমিং) */
+.avatar img,
 .p-pic img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 22%;
   border-radius: 50%;
   display: block;
-  transform: translateY(-8px) scale(1.12);
+  transform: scale(1.04);
 }
 
 .avatar::before { display: none; }
