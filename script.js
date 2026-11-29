@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
     revealItems.forEach((el) => el.classList.add('is-visible'));
   });
 
-  // ২. লো-ল্যাটেন্সি ১২০Hz ব্যাকগ্রাউন্ড পার্টিকেল ক্যানভাস
+  // ২. লো-ল্যাটেন্সি ১২০Hz ব্যাকগ্রাউন্ড স্নোফ্লেক ক্যানভাস
   const canvas = document.getElementById('bgCanvas');
   const ctx = canvas.getContext('2d', { desynchronized: true });
   let width = 0, height = 0;
@@ -17,33 +17,52 @@ document.addEventListener('DOMContentLoaded', () => {
   resizeCanvas();
   window.addEventListener('resize', resizeCanvas, { passive: true });
 
-  const particles = Array.from({ length: 34 }, () => ({
+  const flakes = Array.from({ length: 28 }, () => ({
     x: Math.random() * width,
     y: Math.random() * height,
-    r: Math.random() * 2 + 0.8,
-    vx: (Math.random() - 0.5) * 0.35,
-    vy: Math.random() * 0.45 + 0.15,
-    alpha: Math.random() * 0.5 + 0.2
+    size: Math.random() * 8 + 5,
+    vx: (Math.random() - 0.5) * 0.3,
+    vy: Math.random() * 0.45 + 0.18,
+    rot: Math.random() * Math.PI * 2,
+    vRot: (Math.random() - 0.5) * 0.01,
+    alpha: Math.random() * 0.16 + 0.06
   }));
 
-  function renderParticles() {
-    ctx.clearRect(0, 0, width, height);
-    for (let i = 0; i < particles.length; i++) {
-      const p = particles[i];
-      p.x += p.vx;
-      p.y += p.vy;
-      if (p.y > height) { p.y = -5; p.x = Math.random() * width; }
-      if (p.x > width) p.x = 0;
-      if (p.x < 0) p.x = width;
-
+  function drawSnowflake(x, y, r, rot, alpha) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.strokeStyle = `rgba(192, 132, 252, ${alpha})`;
+    ctx.lineWidth = 1.2;
+    for (let i = 0; i < 6; i++) {
+      ctx.rotate(Math.PI / 3);
       ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(34, 197, 94, ${p.alpha})`;
-      ctx.fill();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(0, -r);
+      ctx.moveTo(0, -r * 0.55);
+      ctx.lineTo(-r * 0.25, -r * 0.78);
+      ctx.moveTo(0, -r * 0.55);
+      ctx.lineTo(r * 0.25, -r * 0.78);
+      ctx.stroke();
     }
-    requestAnimationFrame(renderParticles);
+    ctx.restore();
   }
-  requestAnimationFrame(renderParticles);
+
+  function renderSnowflakes() {
+    ctx.clearRect(0, 0, width, height);
+    for (let i = 0; i < flakes.length; i++) {
+      const f = flakes[i];
+      f.x += f.vx;
+      f.y += f.vy;
+      f.rot += f.vRot;
+      if (f.y > height + 15) { f.y = -15; f.x = Math.random() * width; }
+      if (f.x > width + 15) f.x = -15;
+      if (f.x < -15) f.x = width + 15;
+      drawSnowflake(f.x, f.y, f.size, f.rot, f.alpha);
+    }
+    requestAnimationFrame(renderSnowflakes);
+  }
+  requestAnimationFrame(renderSnowflakes);
 
   // ৩. ১ থেকে ১০ লাইভ কোড ডিজিট অ্যানিমেশন
   const digits = document.querySelectorAll('#codeDigits span');
@@ -75,9 +94,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ৬. মিউজিক প্লেয়ার (১২০Hz প্রোগ্রেস)
   const tracks = [
-    { title: 'Flora Dark Ambient', duration: 165 },
-    { title: 'Emerald Midnight 120Hz', duration: 192 },
-    { title: 'Shadow Protocol Theme', duration: 148 }
+    { title: 'First Song Name', duration: 165 },
+    { title: 'Second Song Name', duration: 192 },
+    { title: 'Flora Midnight Mix', duration: 148 }
   ];
   let trackIdx = 0;
   let isMusicPlaying = false;
@@ -209,7 +228,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   bindFastTap(document.getElementById('vidFwdBtn'), () => {
-    video.currentTime = Math.min(video.duration || 15, video.currentTime + 5);
+    video.currentTime = Math.min(video.duration || 13, video.currentTime + 5);
   });
 
   const vidMuteBtn = document.getElementById('vidMuteBtn');
