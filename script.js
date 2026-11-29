@@ -1,9 +1,6 @@
 (function () {
-  /* =========================================
-     1. EASY CONFIGURATION (Edit Links, Songs & Themes Here)
-     ========================================= */
   const CONFIG = {
-    whatsappNumber: '', // আপনার হোয়াটসঅ্যাপ নম্বর দিন (যেমন: '8801700000000')
+    whatsappNumber: '',
     videoFile: 'assets/video/official.mp4',
     tracks: [
       { name: 'First Song Name', src: 'assets/music/song1.mp3', dur: 165 },
@@ -52,342 +49,164 @@
     ]
   };
 
-  /* =========================================
-     2. HELPER UTILITIES
-     ========================================= */
-  const $ = (selector) => document.querySelector(selector);
-  const $$ = (selector) => document.querySelectorAll(selector);
+  const $ = (s) => document.querySelector(s), $$ = (s) => document.querySelectorAll(s);
+  const formatTime = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const escapeHtml = (t) => { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; };
+  const bindTap = (el, fn) => { if (!el) return; el.addEventListener('pointerdown', e => { if (e.button !== undefined && e.button !== 0) return; e.preventDefault(); fn(e); }); };
+  const bindSlide = (el, fn) => {
+    if (!el) return;
+    let drag = false;
+    const apply = x => { const r = el.getBoundingClientRect(); if (r.width) fn(Math.max(0, Math.min(1, (x - r.left) / r.width))); };
+    el.addEventListener('pointerdown', e => { drag = true; el.classList.add('dragging'); el.setPointerCapture?.(e.pointerId); apply(e.clientX); });
+    el.addEventListener('pointermove', e => { if (drag) apply(e.clientX); });
+    const end = e => { if (!drag) return; drag = false; el.classList.remove('dragging'); try { el.releasePointerCapture?.(e.pointerId); } catch (err) {} };
+    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  };
+  const muteSvg = m => m ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
 
-  function formatTime(seconds) {
-    const mins = Math.floor(seconds / 60);
-    const secs = Math.floor(seconds % 60);
-    return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
-  }
+  if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
 
-  function escapeHtml(text) {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
-  }
+  const revealItems = $$('.p-hero, .player-card, .p-pills-3, .topup-box, .sec-cap, .wa-widget, .ch-row, .video, .code, .gear-head, .gear-card, footer');
+  revealItems.forEach(el => el.classList.add('rv'));
 
-  function bindInstantTap(element, callback) {
-    if (!element) return;
-    element.addEventListener('pointerdown', (e) => {
-      if (e.button !== undefined && e.button !== 0) return;
-      e.preventDefault();
-      callback(e);
-    });
-    element.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        callback(e);
-      }
-    });
-  }
-
-  function bindSlider(trackElement, onSlide) {
-    if (!trackElement) return;
-    let isDragging = false;
-
-    const updatePosition = (clientX) => {
-      const rect = trackElement.getBoundingClientRect();
-      if (rect.width > 0) {
-        const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-        onSlide(ratio);
-      }
-    };
-
-    trackElement.addEventListener('pointerdown', (e) => {
-      isDragging = true;
-      trackElement.classList.add('dragging');
-      trackElement.setPointerCapture?.(e.pointerId);
-      updatePosition(e.clientX);
-    });
-
-    trackElement.addEventListener('pointermove', (e) => {
-      if (isDragging) updatePosition(e.clientX);
-    });
-
-    const stopDragging = (e) => {
-      if (!isDragging) return;
-      isDragging = false;
-      trackElement.classList.remove('dragging');
-      try { trackElement.releasePointerCapture?.(e.pointerId); } catch (err) {}
-    };
-
-    trackElement.addEventListener('pointerup', stopDragging);
-    trackElement.addEventListener('pointercancel', stopDragging);
-  }
-
-  function getMuteIcon(isMuted) {
-    if (isMuted) {
-      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
-    }
-    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
-  }
-
-  /* =========================================
-     3. SECTION-BY-SECTION FLOATING WAVE ANIMATION
-     ========================================= */
-  if ('scrollRestoration' in history) {
-    history.scrollRestoration = 'auto';
-  }
-
-  // প্রতিটি মেইন সেকশন/কার্ড আলাদাভাবে একটার পর একটা ভেসে উঠবে
-  const revealItems = $$('.p-hero, .player-card, .p-pills-3, .topup-box, .sec-cap, .wa-widget, .video, .code, .gear-head, .gear-card, footer');
-
-  revealItems.forEach((item) => {
-    item.classList.add('rv');
-  });
-
-  function revealInWave(itemsToReveal) {
-    itemsToReveal.forEach((item, index) => {
+  const revealInWave = items => {
+    items.forEach((item, i) => {
       if (item.classList.contains('in')) return;
-      // একটার পর একটা (৯৫ মিলিসেকেন্ড গ্যাপে) ঢেউয়ের মতো ভেসে উঠবে
-      item.style.setProperty('--d', `${index * 95}ms`);
+      item.style.setProperty('--d', `${i * 95}ms`);
       item.classList.add('in');
     });
-  }
+  };
 
-  function checkInitialVisible() {
-    const viewHeight = window.innerHeight || 800;
-    const visibleNow = [];
-    revealItems.forEach((item) => {
-      if (!item.classList.contains('in') && item.getBoundingClientRect().top < viewHeight + 60) {
-        visibleNow.push(item);
-      }
-    });
-    revealInWave(visibleNow);
-  }
-
-  requestAnimationFrame(() => requestAnimationFrame(checkInitialVisible));
+  const checkInitial = () => {
+    const vh = innerHeight || 800, now = [];
+    revealItems.forEach(el => { if (!el.classList.contains('in') && el.getBoundingClientRect().top < vh + 60) now.push(el); });
+    revealInWave(now);
+  };
+  requestAnimationFrame(() => requestAnimationFrame(checkInitial));
 
   if ('IntersectionObserver' in window) {
-    let batchQueue = [];
-    let batchTimer = null;
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting && !entry.target.classList.contains('in')) {
-          batchQueue.push(entry.target);
-          observer.unobserve(entry.target);
-        }
-      });
-
-      if (batchQueue.length > 0 && !batchTimer) {
-        batchTimer = requestAnimationFrame(() => {
-          revealInWave(batchQueue);
-          batchQueue = [];
-          batchTimer = null;
-        });
+    let q = [], t = null;
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting && !e.target.classList.contains('in')) { q.push(e.target); obs.unobserve(e.target); } });
+      if (q.length > 0 && !t) {
+        t = requestAnimationFrame(() => { revealInWave(q); q = []; t = null; });
       }
     }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
-
-    revealItems.forEach((item) => observer.observe(item));
+    revealItems.forEach(el => obs.observe(el));
   } else {
-    window.addEventListener('scroll', checkInitialVisible, { passive: true });
+    addEventListener('scroll', checkInitial, { passive: true });
   }
+  setTimeout(() => revealItems.forEach(el => el.classList.add('in')), 420);
 
-  /* =========================================
-     4. MODAL / POPUP SHEET SYSTEM
-     ========================================= */
-  const sheet = $('#sheet');
-  const panel = $('#panel');
-  let previousFocus = null;
-
-  function openModal(htmlContent, isCentered = false, extraClass = '') {
-    previousFocus = document.activeElement;
-    sheet.classList.toggle('center', isCentered);
-    sheet.classList.toggle('vid-modal', extraClass === 'vid-modal');
-    panel.innerHTML = htmlContent;
+  const sheet = $('#sheet'), panel = $('#panel');
+  let prevFocus = null;
+  const openModal = (html, center, cls) => {
+    prevFocus = document.activeElement;
+    sheet.classList.toggle('center', !!center);
+    sheet.classList.toggle('vid-modal', cls === 'vid-modal');
+    panel.innerHTML = html;
     sheet.hidden = false;
     document.documentElement.classList.add('sheet-open');
     panel.querySelector('a, button')?.focus();
-  }
-
-  function closeModal() {
-    try { panel.querySelector('video')?.pause(); } catch (e) {}
-    if (window._vmRaf) {
-      cancelAnimationFrame(window._vmRaf);
-      window._vmRaf = 0;
-    }
-    sheet.hidden = true;
-    sheet.classList.remove('center', 'vid-modal');
+  };
+  const closeModal = () => {
+    try { panel.querySelector('video')?.pause(); } catch(e){}
+    if (window._vmRaf) { cancelAnimationFrame(window._vmRaf); window._vmRaf = 0; }
+    sheet.hidden = true; sheet.classList.remove('center', 'vid-modal');
     document.documentElement.classList.remove('sheet-open');
-    previousFocus?.focus?.();
-  }
+    prevFocus?.focus?.();
+  };
+  sheet.addEventListener('click', e => { if (e.target.hasAttribute('data-close') || e.target.closest('[data-x]')) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sheet.hidden) closeModal(); });
 
-  sheet.addEventListener('click', (e) => {
-    if (e.target.hasAttribute('data-close') || e.target.closest('[data-x]')) {
-      closeModal();
-    }
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !sheet.hidden) closeModal();
-  });
-
-  /* =========================================
-     5. THEME SWITCHER
-     ========================================= */
-  let currentTheme = 'default';
-  try { currentTheme = localStorage.getItem('flora_theme') || 'default'; } catch (e) {}
-
-  function setTheme(themeId) {
-    CONFIG.themes.forEach((t) => {
-      if (t.id !== 'default') document.documentElement.classList.remove(t.id);
-    });
-    if (themeId !== 'default') document.documentElement.classList.add(themeId);
-    currentTheme = themeId;
-    try { localStorage.setItem('flora_theme', themeId); } catch (e) {}
-  }
-
-  setTheme(currentTheme);
+  let curTheme = 'default';
+  try { curTheme = localStorage.getItem('flora_theme') || 'default'; } catch(e){}
+  const setTheme = id => {
+    CONFIG.themes.forEach(t => { if (t.id !== 'default') document.documentElement.classList.remove(t.id); });
+    if (id !== 'default') document.documentElement.classList.add(id);
+    curTheme = id;
+    try { localStorage.setItem('flora_theme', id); } catch(e){}
+  };
+  setTheme(curTheme);
 
   $('#themeBtn')?.addEventListener('click', () => {
-    const optionsHtml = CONFIG.themes.map((t) => `
-      <button type="button" class="theme-opt ${currentTheme === t.id ? 'active' : ''}" data-set-theme="${t.id}">
-        <span class="theme-dot" style="background:${t.dot}"></span>
-        <div>
-          <b>${escapeHtml(t.name)}</b>
-          <small>${escapeHtml(t.sub)}</small>
-        </div>
-      </button>
-    `).join('');
-
-    openModal(`
-      <div class="theme-head">
-        <h2 style="margin:0;font-size:24px">Select Theme</h2>
-        <button type="button" class="theme-close" data-x aria-label="Close">✕</button>
-      </div>
-      <div class="theme-grid">${optionsHtml}</div>
-    `, true);
-
-    panel.querySelectorAll('[data-set-theme]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        setTheme(btn.dataset.setTheme);
-        panel.querySelectorAll('.theme-opt').forEach((b) => b.classList.toggle('active', b === btn));
-      });
-    });
+    const grid = CONFIG.themes.map(t => `<button type="button" class="theme-opt${curTheme===t.id?' active':''}" data-set-theme="${t.id}"><span class="theme-dot" style="background:${t.dot}"></span><div><b>${escapeHtml(t.name)}</b><small>${escapeHtml(t.sub)}</small></div></button>`).join('');
+    openModal(`<div class="theme-head"><h2 style="margin:0;font-size:24px">Select Theme</h2><button type="button" class="theme-close" data-x aria-label="Close">✕</button></div><div class="theme-grid">${grid}</div>`, true);
+    panel.querySelectorAll('[data-set-theme]').forEach(btn => btn.addEventListener('click', () => {
+      setTheme(btn.dataset.setTheme);
+      panel.querySelectorAll('.theme-opt').forEach(b => b.classList.toggle('active', b === btn));
+    }));
   });
 
-  /* =========================================
-     6. QUICK CONTACT SERVICE SWITCHER
-     ========================================= */
-  const serviceCard = $('#serviceCard');
+  const srvCard = $('#serviceCard');
+  $$('.p-pill[data-service]').forEach(pill => pill.addEventListener('click', () => {
+    const data = CONFIG.services[pill.dataset.service];
+    if (!data || !srvCard) return;
+    $$('.p-pill').forEach(p => p.classList.toggle('active', p === pill));
+    const pr = pill.getBoundingClientRect(), cr = srvCard.getBoundingClientRect();
+    srvCard.style.setProperty('--ox', `${pr.left + pr.width / 2 - cr.left}px`);
+    srvCard.style.setProperty('--tx', `${pr.left + pr.width / 2 - (cr.left + cr.width / 2)}px`);
+    srvCard.style.setProperty('--ty', `${pr.top + pr.height / 2 - cr.top}px`);
+    srvCard.style.setProperty('--c', data.color);
+    $('#srvIcon').innerHTML = data.icon;
+    $('#srvTitle').textContent = data.title;
+    $('#srvSub').textContent = data.sub;
+    $('#srvTag').textContent = data.tag;
+    $('#srvDesc').textContent = data.desc;
+    $('#srvBtnText').textContent = data.btn;
+    $('#srvCta').href = data.url;
+    srvCard.classList.remove('pop-out');
+    void srvCard.offsetWidth;
+    srvCard.classList.add('pop-out');
+  }));
 
-  $$('.p-pill[data-service]').forEach((pill) => {
-    pill.addEventListener('click', () => {
-      const data = CONFIG.services[pill.dataset.service];
-      if (!data || !serviceCard) return;
-
-      $$('.p-pill').forEach((p) => p.classList.toggle('active', p === pill));
-
-      const pillRect = pill.getBoundingClientRect();
-      const cardRect = serviceCard.getBoundingClientRect();
-
-      serviceCard.style.setProperty('--ox', `${pillRect.left + pillRect.width / 2 - cardRect.left}px`);
-      serviceCard.style.setProperty('--tx', `${pillRect.left + pillRect.width / 2 - (cardRect.left + cardRect.width / 2)}px`);
-      serviceCard.style.setProperty('--ty', `${pillRect.top + pillRect.height / 2 - cardRect.top}px`);
-      serviceCard.style.setProperty('--c', data.color);
-
-      $('#srvIcon').innerHTML = data.icon;
-      $('#srvTitle').textContent = data.title;
-      $('#srvSub').textContent = data.sub;
-      $('#srvTag').textContent = data.tag;
-      $('#srvDesc').textContent = data.desc;
-      $('#srvBtnText').textContent = data.btn;
-      $('#srvCta').href = data.url;
-
-      serviceCard.classList.remove('pop-out');
-      void serviceCard.offsetWidth;
-      serviceCard.classList.add('pop-out');
-    });
-  });
-
-  /* =========================================
-     7. WHATSAPP QUICK MESSAGE FORM
-     ========================================= */
-  $('#waQuickForm')?.addEventListener('submit', (e) => {
+  $('#waQuickForm')?.addEventListener('submit', e => {
     e.preventDefault();
-    const input = $('#waQuickMsg');
-    const message = (input?.value || '').trim() || 'Assalamu Alaikum FLORA OFFICIAL!';
-    window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
-    if (input) input.value = '';
+    const inp = $('#waQuickMsg'), msg = (inp?.value || '').trim() || 'Assalamu Alaikum FLORA OFFICIAL!';
+    window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    if (inp) inp.value = '';
   });
 
-  /* =========================================
-     8. MUSIC PLAYER (3-TRACK PLAYLIST WITH AUTO-NEXT & RELIABLE FIRST PLAY)
-     ========================================= */
+  // FIXED AUDIO PLAYER IMPLEMENTATION
   const audio = new Audio();
   audio.preload = 'auto';
 
   const speeds = [1, 1.25, 1.5, 2];
-  let trackIndex = 0;
-  let isPlaying = false;
-  let isMuted = false;
-  let volume = 0.78;
-  let isLooping = false; // ডিফল্টভাবে ৩টি গান একটার পর একটা বাজবে; লুপ বাটনে চাপ দিলে এক গান রিপিট হবে
-  let speedIndex = 0;
-  let audioRaf = 0;
-
+  let trackIndex = 0, isPlaying = false, isMuted = false, volume = 0.78, isLooping = false, speedIndex = 0;
   audio.volume = volume;
 
-  const pFill = $('#pFill');
-  const pPlay = $('#pPlay');
-  const pPlayIc = $('#pPlayIc');
-  const pTitle = $('#pTitle');
-  const pTime = $('#pTime');
-  const pVolFill = $('#pVolFill');
-  const pSpeed = $('#pSpeed');
-  const pLoop = $('#pLoop');
-  const pMute = $('#pMute');
+  const pFill = $('#pFill'), pPlay = $('#pPlay'), pPlayIc = $('#pPlayIc'), pTitle = $('#pTitle'), pTime = $('#pTime'), pVolFill = $('#pVolFill'), pSpeed = $('#pSpeed'), pLoop = $('#pLoop'), pMute = $('#pMute');
 
-  function updatePlayerUI() {
-    const track = CONFIG.tracks[trackIndex];
-    const current = audio.currentTime || 0;
-    const duration = (audio.duration && !isNaN(audio.duration)) ? audio.duration : track.dur;
-
-    if (pTitle) pTitle.textContent = track.name;
-    if (pTime) pTime.textContent = `${formatTime(current)} / ${formatTime(duration)}`;
-    if (pFill) pFill.style.width = `${Math.min(100, Math.max(0, (current / duration) * 100))}%`;
-    if (pPlay) pPlay.classList.toggle('is-playing', isPlaying);
-    if (pPlayIc) {
-      pPlayIc.innerHTML = isPlaying
-        ? '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>'
-        : '<path d="M8 5v14l11-7z"/>';
-    }
+  const updatePlayerUI = () => {
+    const tr = CONFIG.tracks[trackIndex];
+    const cur = audio.currentTime || 0;
+    const dur = (audio.duration && !isNaN(audio.duration)) ? audio.duration : tr.dur;
+    if (pTitle) pTitle.textContent = tr.name;
+    if (pTime) pTime.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+    if (pFill) pFill.style.width = `${Math.min(100, Math.max(0, (cur / dur) * 100))}%`;
+    pPlay?.classList.toggle('is-playing', isPlaying);
+    if (pPlayIc) pPlayIc.innerHTML = isPlaying ? '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>' : '<path d="M8 5v14l11-7z"/>';
     if (pVolFill) pVolFill.style.width = `${isMuted ? 0 : volume * 100}%`;
     if (pSpeed) pSpeed.textContent = `${speeds[speedIndex]}x`;
-    if (pLoop) pLoop.classList.toggle('off', !isLooping);
-  }
+    pLoop?.classList.toggle('off', !isLooping);
+  };
 
-  function loadTrack(index, shouldAutoPlay = false) {
-    trackIndex = (index + CONFIG.tracks.length) % CONFIG.tracks.length;
+  const loadTrack = (idx, autoPlay = false) => {
+    trackIndex = (idx + CONFIG.tracks.length) % CONFIG.tracks.length;
     audio.src = CONFIG.tracks[trackIndex].src;
-    audio.load();
     audio.playbackRate = speeds[speedIndex];
     audio.muted = isMuted;
     audio.volume = volume;
+    audio.load();
     updatePlayerUI();
-
-    if (shouldAutoPlay) {
+    if (autoPlay) {
       isPlaying = true;
       updatePlayerUI();
-      startAudioLoop();
-      const playPromise = audio.play();
-      if (playPromise !== undefined) {
-        playPromise.catch(() => {
-          // যদি ফাইল লোড হতে সামান্য সময় নেয়, canplay ইভেন্টে সাথে সাথে প্লে হবে
-          audio.addEventListener('canplay', function onReady() {
-            audio.removeEventListener('canplay', onReady);
-            if (isPlaying) audio.play().catch(() => {});
-          });
-        });
-      }
+      audio.play().catch(() => { isPlaying = false; updatePlayerUI(); });
     }
-  }
+  };
 
+  audio.addEventListener('timeupdate', updatePlayerUI);
   audio.addEventListener('loadedmetadata', () => {
     if (audio.duration && !isNaN(audio.duration)) {
       CONFIG.tracks[trackIndex].dur = audio.duration;
@@ -395,9 +214,6 @@
     }
   });
 
-  audio.addEventListener('timeupdate', updatePlayerUI);
-
-  // প্রথম গান শেষ হলে ২য় গান, ২য় শেষ হলে ৩য় গান, ৩য় শেষ হলে আবার ১ম গান বাজবে
   audio.addEventListener('ended', () => {
     if (isLooping) {
       audio.currentTime = 0;
@@ -407,419 +223,148 @@
     }
   });
 
-  // প্রথম লোডে ১ম গানটি রেডি রাখা হচ্ছে (অটোপ্লে ছাড়া)
   loadTrack(0, false);
 
-  function startAudioLoop() {
-    cancelAnimationFrame(audioRaf);
-    if (!isPlaying) return;
-
-    const step = () => {
-      if (!isPlaying) return;
-      updatePlayerUI();
-      audioRaf = requestAnimationFrame(step);
-    };
-    audioRaf = requestAnimationFrame(step);
-  }
-
-  // প্লে বাটনে প্রথমবার ক্লিক করলেই সরাসরি ১ম গান বাজা শুরু হবে
   bindInstantTap(pPlay, () => {
     if (!isPlaying) {
-      if (!audio.src || audio.src === window.location.href) {
-        loadTrack(trackIndex, true);
-        return;
-      }
       isPlaying = true;
-      audio.playbackRate = speeds[speedIndex];
-      audio.muted = isMuted;
-      audio.volume = volume;
       updatePlayerUI();
-      startAudioLoop();
-
-      const playPromise = audio.play();
-      if (playPromise !== undefined) {
-        playPromise.catch(() => {
-          audio.load();
-          audio.addEventListener('canplay', function onReady() {
-            audio.removeEventListener('canplay', onReady);
-            if (isPlaying) audio.play().catch(() => {});
-          });
-        });
-      }
+      audio.play().then(() => {
+        updatePlayerUI();
+      }).catch(err => {
+        console.error("Playback error:", err);
+        isPlaying = false;
+        updatePlayerUI();
+      });
     } else {
       isPlaying = false;
       audio.pause();
-      cancelAnimationFrame(audioRaf);
       updatePlayerUI();
     }
   });
 
-  bindInstantTap($('#pBack5'), () => {
-    audio.currentTime = Math.max(0, (audio.currentTime || 0) - 5);
-    updatePlayerUI();
-  });
-
+  bindInstantTap($('#pBack5'), () => { audio.currentTime = Math.max(0, (audio.currentTime || 0) - 5); updatePlayerUI(); });
   bindInstantTap($('#pFwd5'), () => {
     const dur = (audio.duration && !isNaN(audio.duration)) ? audio.duration : CONFIG.tracks[trackIndex].dur;
     audio.currentTime = Math.min(dur, (audio.currentTime || 0) + 5);
     updatePlayerUI();
   });
-
-  bindInstantTap(pSpeed, () => {
-    speedIndex = (speedIndex + 1) % speeds.length;
-    audio.playbackRate = speeds[speedIndex];
-    updatePlayerUI();
-  });
-
-  bindInstantTap(pLoop, () => {
-    isLooping = !isLooping;
-    updatePlayerUI();
-  });
-
+  bindInstantTap(pSpeed, () => { speedIndex = (speedIndex + 1) % speeds.length; audio.playbackRate = speeds[speedIndex]; updatePlayerUI(); });
+  bindInstantTap(pLoop, () => { isLooping = !isLooping; updatePlayerUI(); });
   bindInstantTap(pMute, () => {
     isMuted = !isMuted;
     if (!isMuted && volume === 0) volume = 0.5;
-    audio.muted = isMuted;
-    audio.volume = volume;
+    audio.muted = isMuted; audio.volume = volume;
     if (pMute) pMute.innerHTML = getMuteIcon(isMuted);
     updatePlayerUI();
   });
 
-  bindSlider($('#pTrack'), (ratio) => {
+  bindSlider($('#pTrack'), r => {
     const dur = (audio.duration && !isNaN(audio.duration)) ? audio.duration : CONFIG.tracks[trackIndex].dur;
-    if (dur > 0) {
-      audio.currentTime = ratio * dur;
-      updatePlayerUI();
-    }
+    if (dur > 0) { audio.currentTime = r * dur; updatePlayerUI(); }
   });
-
-  bindSlider($('#pVolTrack'), (ratio) => {
-    volume = ratio;
-    isMuted = volume <= 0.01;
-    audio.volume = volume;
-    audio.muted = isMuted;
+  bindSlider($('#pVolTrack'), r => {
+    volume = r; isMuted = volume <= 0.01;
+    audio.volume = volume; audio.muted = isMuted;
     if (pMute) pMute.innerHTML = getMuteIcon(isMuted);
     updatePlayerUI();
   });
-
   updatePlayerUI();
 
-  /* =========================================
-     9. OFFICIAL VIDEO POPUP PLAYER
-     ========================================= */
-  $('.video')?.addEventListener('click', (e) => {
+  $('.video')?.addEventListener('click', e => {
     e.preventDefault();
-    openModal(`
-      <div class="vm-head">
-        <div class="vm-av">
-          <svg viewBox="0 0 36 36" fill="none">
-            <circle cx="18" cy="18" r="14" stroke="#824fe0" stroke-opacity=".35" stroke-width="1"/>
-            <circle cx="18" cy="18" r="13.5" stroke="#bfabe3" stroke-opacity=".55" stroke-width="1.3" stroke-dasharray="1.2 3.2" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div class="vm-meta">
-          <div class="vm-title-row"><b>FLORA OFFICIAL</b></div>
-          <span class="vm-sub">OFFICIAL VIDEO</span>
-        </div>
-        <button type="button" class="vm-close" data-x aria-label="Close">✕</button>
-      </div>
+    openModal(`<div class="vm-head"><div class="vm-av"><svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="14" stroke="#824fe0" stroke-opacity=".35" stroke-width="1"/><circle cx="18" cy="18" r="13.5" stroke="#bfabe3" stroke-opacity=".55" stroke-width="1.3" stroke-dasharray="1.2 3.2" stroke-linecap="round"/></svg></div><div class="vm-meta"><div class="vm-title-row"><b>FLORA OFFICIAL</b></div><span class="vm-sub">OFFICIAL VIDEO</span></div><button type="button" class="vm-close" data-x aria-label="Close">✕</button></div><div class="vm-stage" id="vmStage"><video id="vmVideo" src="${CONFIG.videoFile}" playsinline preload="metadata" loop></video><div class="vm-poster" id="vmPoster"><div class="vm-poster-glow"></div><div class="vm-poster-badge">-FLORA-<br>SHOWCASE</div><span class="vm-poster-sub">TAP PLAY TO WATCH</span></div></div><div class="vm-prog-area"><div class="vm-prog-bar" id="vmProgBar" role="slider" tabindex="0"><div class="vm-prog-fill" id="vmProgFill"></div></div><div class="vm-times"><span id="vmCurTime">0:00</span><span id="vmDurTime">0:13</span></div></div><div class="vm-ctrl-box"><div class="player-row"><div class="p-side-left"><div class="p-vol-box"><button class="p-btn vol" type="button" id="vmMute">${getMuteIcon(false)}</button><div class="p-vol-track" id="vmVolTrack" role="slider" tabindex="0"><div class="p-vol-fill" id="vmVolFill" style="width:100%"></div></div></div><button class="p-btn" type="button" id="vmBack5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><text x="12" y="15.2" text-anchor="middle" fill="currentColor" stroke="none" font-size="7.5" font-weight="700" font-family="Exo 2,sans-serif">5</text></svg></button></div><button class="p-btn play" type="button" id="vmPlay"><svg id="vmPlayIc" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button><div class="p-side-right"><button class="p-btn" type="button" id="vmFwd5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><text x="12" y="15.2" text-anchor="middle" fill="currentColor" stroke="none" font-size="7.5" font-weight="700" font-family="Exo 2,sans-serif">5</text></svg></button><button class="p-speed" type="button" id="vmSpeed">1x</button><button class="p-loop" type="button" id="vmLoop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></button></div></div></div>`, true, 'vid-modal');
 
-      <div class="vm-stage" id="vmStage">
-        <video id="vmVideo" src="${CONFIG.videoFile}" playsinline preload="metadata" loop></video>
-        <div class="vm-poster" id="vmPoster">
-          <div class="vm-poster-glow"></div>
-          <div class="vm-poster-badge">-FLORA-<br>SHOWCASE</div>
-          <span class="vm-poster-sub">TAP PLAY TO WATCH</span>
-        </div>
-      </div>
-
-      <div class="vm-prog-area">
-        <div class="vm-prog-bar" id="vmProgBar" role="slider" tabindex="0">
-          <div class="vm-prog-fill" id="vmProgFill"></div>
-        </div>
-        <div class="vm-times">
-          <span id="vmCurTime">0:00</span>
-          <span id="vmDurTime">0:13</span>
-        </div>
-      </div>
-
-      <div class="vm-ctrl-box">
-        <div class="player-row">
-          <div class="p-side-left">
-            <div class="p-vol-box">
-              <button class="p-btn vol" type="button" id="vmMute">${getMuteIcon(false)}</button>
-              <div class="p-vol-track" id="vmVolTrack" role="slider" tabindex="0">
-                <div class="p-vol-fill" id="vmVolFill" style="width:100%"></div>
-              </div>
-            </div>
-            <button class="p-btn" type="button" id="vmBack5">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
-                <text x="12" y="15.2" text-anchor="middle" fill="currentColor" stroke="none" font-size="7.5" font-weight="700" font-family="Exo 2,sans-serif">5</text>
-              </svg>
-            </button>
-          </div>
-
-          <button class="p-btn play" type="button" id="vmPlay">
-            <svg id="vmPlayIc" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-          </button>
-
-          <div class="p-side-right">
-            <button class="p-btn" type="button" id="vmFwd5">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
-                <text x="12" y="15.2" text-anchor="middle" fill="currentColor" stroke="none" font-size="7.5" font-weight="700" font-family="Exo 2,sans-serif">5</text>
-              </svg>
-            </button>
-            <button class="p-speed" type="button" id="vmSpeed">1x</button>
-            <button class="p-loop" type="button" id="vmLoop">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/>
-                <polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>
-              </svg>
-            </button>
-          </div>
-        </div>
-      </div>
-    `, true, 'vid-modal');
-
-    const videoEl = $('#vmVideo');
-    const posterEl = $('#vmPoster');
-    const playBtn = $('#vmPlay');
-    const playIcon = $('#vmPlayIc');
-    const progFill = $('#vmProgFill');
-    const curTimeEl = $('#vmCurTime');
-    const durTimeEl = $('#vmDurTime');
-    const muteBtn = $('#vmMute');
-    const volFill = $('#vmVolFill');
-    const speedBtn = $('#vmSpeed');
-    const loopBtn = $('#vmLoop');
-
+    const videoEl = $('#vmVideo'), posterEl = $('#vmPoster'), playBtn = $('#vmPlay'), playIcon = $('#vmPlayIc'), progFill = $('#vmProgFill'), curTimeEl = $('#vmCurTime'), durTimeEl = $('#vmDurTime'), muteBtn = $('#vmMute'), volFill = $('#vmVolFill'), speedBtn = $('#vmSpeed'), loopBtn = $('#vmLoop');
     let vPlaying = false, vSimSec = 0, vSimDur = 13, vMuted = false, vVol = 1, vLoop = true, vSpeedIdx = 0, hasRealVid = false;
 
-    videoEl.addEventListener('loadedmetadata', () => {
-      if (videoEl.duration && !isNaN(videoEl.duration)) {
-        hasRealVid = true;
-        vSimDur = videoEl.duration;
-        syncVideoUI();
-      }
-    });
+    videoEl.addEventListener('loadedmetadata', () => { if (videoEl.duration && !isNaN(videoEl.duration)) { hasRealVid = true; vSimDur = videoEl.duration; syncVideoUI(); } });
     videoEl.addEventListener('error', () => { hasRealVid = false; });
 
-    function syncVideoUI() {
-      const cur = hasRealVid ? videoEl.currentTime : vSimSec;
-      const dur = hasRealVid ? (videoEl.duration || vSimDur) : vSimDur;
-
-      curTimeEl.textContent = formatTime(cur);
-      durTimeEl.textContent = formatTime(dur);
+    const syncVideoUI = () => {
+      const cur = hasRealVid ? videoEl.currentTime : vSimSec, dur = hasRealVid ? (videoEl.duration || vSimDur) : vSimDur;
+      curTimeEl.textContent = formatTime(cur); durTimeEl.textContent = formatTime(dur);
       progFill.style.width = `${Math.min(100, Math.max(0, (cur / dur) * 100))}%`;
       playBtn.classList.toggle('is-playing', vPlaying);
       playIcon.innerHTML = vPlaying ? '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>' : '<path d="M8 5v14l11-7z"/>';
-
       if (hasRealVid && vPlaying) posterEl.style.opacity = '0';
       volFill.style.width = `${vMuted ? 0 : vVol * 100}%`;
       muteBtn.innerHTML = getMuteIcon(vMuted);
       speedBtn.textContent = `${speeds[vSpeedIdx]}x`;
       loopBtn.classList.toggle('off', !vLoop);
-    }
+    };
 
-    function startVideoLoop() {
+    const startVideoLoop = () => {
       cancelAnimationFrame(window._vmRaf);
       if (!vPlaying) return;
       let lastTs = 0;
-
-      const step = (ts) => {
+      const step = ts => {
         if (!vPlaying) return;
         if (!lastTs) lastTs = ts;
-        const dt = Math.min((ts - lastTs) / 1000, 0.05);
-        lastTs = ts;
-
+        const dt = Math.min((ts - lastTs) / 1000, 0.05); lastTs = ts;
         if (!hasRealVid) {
           vSimSec += dt * speeds[vSpeedIdx];
-          if (vSimSec >= vSimDur) {
-            if (vLoop) vSimSec = 0;
-            else { vSimSec = vSimDur; vPlaying = false; syncVideoUI(); return; }
-          }
+          if (vSimSec >= vSimDur) { if (vLoop) vSimSec = 0; else { vSimSec = vSimDur; vPlaying = false; syncVideoUI(); return; } }
         }
         syncVideoUI();
         window._vmRaf = requestAnimationFrame(step);
       };
       window._vmRaf = requestAnimationFrame(step);
-    }
+    };
 
-    function toggleVideo() {
+    const toggleVideo = () => {
       vPlaying = !vPlaying;
-      if (hasRealVid) {
-        if (vPlaying) videoEl.play().catch(() => {});
-        else videoEl.pause();
-      }
-      if (vPlaying) startVideoLoop();
-      else cancelAnimationFrame(window._vmRaf);
+      if (hasRealVid) { if (vPlaying) videoEl.play().catch(()=>{}); else videoEl.pause(); }
+      if (vPlaying) startVideoLoop(); else cancelAnimationFrame(window._vmRaf);
       syncVideoUI();
-    }
+    };
 
-    bindInstantTap(playBtn, toggleVideo);
-    $('#vmStage').addEventListener('click', toggleVideo);
-
-    bindInstantTap($('#vmBack5'), () => {
-      if (hasRealVid) videoEl.currentTime = Math.max(0, videoEl.currentTime - 5);
-      else vSimSec = Math.max(0, vSimSec - 5);
-      syncVideoUI();
-    });
-
-    bindInstantTap($('#vmFwd5'), () => {
-      const dur = videoEl.duration || vSimDur;
-      if (hasRealVid) videoEl.currentTime = Math.min(dur, videoEl.currentTime + 5);
-      else vSimSec = Math.min(vSimDur, vSimSec + 5);
-      syncVideoUI();
-    });
-
-    bindInstantTap(speedBtn, () => {
-      vSpeedIdx = (vSpeedIdx + 1) % speeds.length;
-      if (hasRealVid) videoEl.playbackRate = speeds[vSpeedIdx];
-      syncVideoUI();
-    });
-
-    bindInstantTap(loopBtn, () => {
-      vLoop = !vLoop;
-      if (hasRealVid) videoEl.loop = vLoop;
-      syncVideoUI();
-    });
-
-    bindInstantTap(muteBtn, () => {
-      vMuted = !vMuted;
-      if (!vMuted && vVol === 0) vVol = 0.7;
-      if (hasRealVid) { videoEl.muted = vMuted; videoEl.volume = vVol; }
-      syncVideoUI();
-    });
-
-    bindSlider($('#vmProgBar'), (ratio) => {
-      if (hasRealVid && videoEl.duration) videoEl.currentTime = ratio * videoEl.duration;
-      else vSimSec = ratio * vSimDur;
-      syncVideoUI();
-    });
-
-    bindSlider($('#vmVolTrack'), (ratio) => {
-      vVol = ratio;
-      vMuted = vVol <= 0.01;
-      if (hasRealVid) { videoEl.volume = vVol; videoEl.muted = vMuted; }
-      syncVideoUI();
-    });
-
+    bindInstantTap(playBtn, toggleVideo); $('#vmStage').addEventListener('click', toggleVideo);
+    bindInstantTap($('#vmBack5'), () => { hasRealVid ? videoEl.currentTime = Math.max(0, videoEl.currentTime - 5) : vSimSec = Math.max(0, vSimSec - 5); syncVideoUI(); });
+    bindInstantTap($('#vmFwd5'), () => { const dur = videoEl.duration || vSimDur; hasRealVid ? videoEl.currentTime = Math.min(dur, videoEl.currentTime + 5) : vSimSec = Math.min(vSimDur, vSimSec + 5); syncVideoUI(); });
+    bindInstantTap(speedBtn, () => { vSpeedIdx = (vSpeedIdx + 1) % speeds.length; if (hasRealVid) videoEl.playbackRate = speeds[vSpeedIdx]; syncVideoUI(); });
+    bindInstantTap(loopBtn, () => { vLoop = !vLoop; if (hasRealVid) videoEl.loop = vLoop; syncVideoUI(); });
+    bindInstantTap(muteBtn, () => { vMuted = !vMuted; if (!vMuted && vVol === 0) vVol = 0.7; if (hasRealVid) { videoEl.muted = vMuted; videoEl.volume = vVol; } syncVideoUI(); });
+    bindSlider($('#vmProgBar'), r => { hasRealVid && videoEl.duration ? videoEl.currentTime = r * videoEl.duration : vSimSec = r * vSimDur; syncVideoUI(); });
+    bindSlider($('#vmVolTrack'), r => { vVol = r; vMuted = vVol <= 0.01; if (hasRealVid) { videoEl.volume = vVol; videoEl.muted = vMuted; } syncVideoUI(); });
     syncVideoUI();
   });
 
-  /* =========================================
-     10. FALLING BACKGROUND PARTICLES
-     ========================================= */
-  const canvas = $('#fx');
-  const ctx = canvas?.getContext?.('2d', { alpha: true, desynchronized: true }) || canvas?.getContext?.('2d');
+  const canvas = $('#fx'), ctx = canvas?.getContext?.('2d', { alpha: true, desynchronized: true }) || canvas?.getContext?.('2d');
   if (!ctx) return;
-
   let width, height, rafId = 0, lastTime = 0;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const particles = [];
-  const TOTAL_PARTICLES = 8;
-  const FALL_SPEED = 85;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2), particles = [], TOTAL_PARTICLES = 8, FALL_SPEED = 85;
 
-  function resizeCanvas() {
-    width = window.innerWidth;
-    height = window.innerHeight;
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  resizeCanvas();
-  window.addEventListener('resize', resizeCanvas, { passive: true });
+  const resizeCanvas = () => { width = window.innerWidth; height = window.innerHeight; canvas.width = width * dpr; canvas.height = height * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  resizeCanvas(); addEventListener('resize', resizeCanvas, { passive: true });
 
-  function resetParticle(p, index, isInitial) {
-    const pad = Math.max(48, width * 0.16);
-    const usableWidth = Math.max(20, width - pad * 2);
-    const minGap = Math.max(46, usableWidth / (TOTAL_PARTICLES + 1));
+  const resetParticle = (p, idx, init) => {
+    const pad = Math.max(48, width * 0.16), usable = Math.max(20, width - pad * 2), minGap = Math.max(46, usable / (TOTAL_PARTICLES + 1));
     let x, tries = 0;
+    do { x = pad + Math.random() * usable; tries++; } while (tries < 50 && particles.some(o => o !== p && Math.abs(o.x - x) < minGap));
+    p.x = x; p.len = 20 + Math.random() * 22;
+    if (init) { const slot = (height + 180) / TOTAL_PARTICLES; p.y = -p.len - (idx * slot) - (Math.random() * slot * 0.5); }
+    else { let top = 0; for (let k = 0; k < particles.length; k++) if (particles[k] !== p && particles[k].y < top) top = particles[k].y; p.y = Math.min(-p.len - 20, top - (70 + Math.random() * 90)); }
+    p.r = 1.6 + Math.random() * 0.9; p.vanish = Math.random() < 0.45; p.vanishY = height * (0.62 + Math.random() * 0.28); p.tint = Math.random() < 0.5 ? '226,218,242' : '195,176,229';
+  };
 
-    do {
-      x = pad + Math.random() * usableWidth;
-      tries++;
-    } while (tries < 50 && particles.some((other) => other !== p && Math.abs(other.x - x) < minGap));
+  for (let i = 0; i < TOTAL_PARTICLES; i++) { const q = { x: -999, y: 0 }; particles.push(q); resetParticle(q, i, true); }
 
-    p.x = x;
-    p.len = 20 + Math.random() * 22;
-
-    if (isInitial) {
-      const slot = (height + 180) / TOTAL_PARTICLES;
-      p.y = -p.len - (index * slot) - (Math.random() * slot * 0.5);
-    } else {
-      let topMost = 0;
-      for (let k = 0; k < particles.length; k++) {
-        if (particles[k] !== p && particles[k].y < topMost) topMost = particles[k].y;
-      }
-      p.y = Math.min(-p.len - 20, topMost - (70 + Math.random() * 90));
-    }
-
-    p.r = 1.6 + Math.random() * 0.9;
-    p.vanish = Math.random() < 0.45;
-    p.vanishY = height * (0.62 + Math.random() * 0.28);
-    p.tint = Math.random() < 0.5 ? '226,218,242' : '195,176,229';
-  }
-
-  for (let i = 0; i < TOTAL_PARTICLES; i++) {
-    const p = { x: -999, y: 0 };
-    particles.push(p);
-    resetParticle(p, i, true);
-  }
-
-  function animateParticles(now) {
+  const animateParticles = now => {
     if (!lastTime) lastTime = now;
-    const dt = Math.min((now - lastTime) / 1000, 0.05);
-    lastTime = now;
-
+    const dt = Math.min((now - lastTime) / 1000, 0.05); lastTime = now;
     ctx.clearRect(0, 0, width, height);
-
     for (let i = 0; i < particles.length; i++) {
-      const p = particles[i];
-      p.y += FALL_SPEED * dt;
-      let alpha = 0.85;
-
-      if (p.vanish) {
-        if (p.y >= p.vanishY) {
-          resetParticle(p, i, false);
-          continue;
-        }
-        if (p.y > p.vanishY - 110) {
-          alpha = 0.85 * (1 - (p.y - (p.vanishY - 110)) / 110);
-        }
-      }
-
-      if (p.y - p.len > height + 10) {
-        resetParticle(p, i, false);
-      }
-
+      const p = particles[i]; p.y += FALL_SPEED * dt; let alpha = 0.85;
+      if (p.vanish) { if (p.y >= p.vanishY) { resetParticle(p, i, false); continue; } if (p.y > p.vanishY - 110) alpha = 0.85 * (1 - (p.y - (p.vanishY - 110)) / 110); }
+      if (p.y - p.len > height + 10) resetParticle(p, i, false);
       const grad = ctx.createLinearGradient(0, p.y - p.len, 0, p.y);
-      grad.addColorStop(0, `rgba(${p.tint}, 0)`);
-      grad.addColorStop(1, `rgba(${p.tint}, ${alpha * 0.55})`);
-
-      ctx.fillStyle = grad;
-      ctx.fillRect(p.x - 0.65, p.y - p.len, 1.3, p.len);
-
-      ctx.fillStyle = `rgba(${p.tint}, ${alpha})`;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, 6.283);
-      ctx.fill();
+      grad.addColorStop(0, `rgba(${p.tint}, 0)`); grad.addColorStop(1, `rgba(${p.tint}, ${alpha * 0.55})`);
+      ctx.fillStyle = grad; ctx.fillRect(p.x - 0.65, p.y - p.len, 1.3, p.len);
+      ctx.fillStyle = `rgba(${p.tint}, ${alpha})`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
     }
-
     rafId = requestAnimationFrame(animateParticles);
-  }
-
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      cancelAnimationFrame(rafId);
-      rafId = 0;
-    } else if (!rafId) {
-      lastTime = 0;
-      rafId = requestAnimationFrame(animateParticles);
-    }
-  });
-
+  };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(rafId); rafId = 0; } else if (!rafId) { lastTime = 0; rafId = requestAnimationFrame(animateParticles); } });
   rafId = requestAnimationFrame(animateParticles);
 })();
