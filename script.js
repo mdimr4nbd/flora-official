@@ -1,5 +1,4 @@
 (function(){
-  // পেজ রিলোড করলে সবসময় একদম উপরে (Top) থেকে শুরু হবে
   if('scrollRestoration' in history){
     history.scrollRestoration='manual';
   }
@@ -11,18 +10,18 @@
     window.scrollTo(0,0);
   });
 
-  // ফুল ওয়েবসাইট ল্যান্ডিং ও স্ক্রল রিভিল অ্যানিমেশন
+  // দ্রুত লোডিং ও ইনস্ট্যান্ট অ্যানিমেশনের জন্য অপ্টিমাইজড রিভিল
   var revTargets=document.querySelectorAll('.p-hero,.player-card,.p-pills-3,.topup-box,.sec-cap,.wa-widget,.ch-row,.video,.code,.gear-head,.gear-card,footer');
   revTargets.forEach(function(el,idx){
     el.classList.add('rv');
-    el.style.setProperty('--d',Math.min(idx*55,550)+'ms');
+    el.style.setProperty('--d',Math.min(idx*35,350)+'ms');
   });
   function revealVisible(){
     var vh=window.innerHeight||800;
     revTargets.forEach(function(el){
       if(el.classList.contains('in'))return;
       var r=el.getBoundingClientRect();
-      if(r.top<vh+40)el.classList.add('in');
+      if(r.top<vh+80)el.classList.add('in');
     });
   }
   requestAnimationFrame(function(){
@@ -37,14 +36,13 @@
           io.unobserve(ent.target);
         }
       });
-    },{threshold:0.06,rootMargin:'0px 0px -10px 0px'});
+    },{threshold:0.02,rootMargin:'0px 0px 50px 0px'});
     revTargets.forEach(function(el){io.observe(el)});
   }else{
     window.addEventListener('scroll',revealVisible,{passive:true});
   }
-  setTimeout(function(){revTargets.forEach(function(el){el.classList.add('in')})},900);
+  setTimeout(function(){revTargets.forEach(function(el){el.classList.add('in')})},500);
 
-  // পপআপ মোডাল ওপেন ও ক্লোজ
   var sheet=document.getElementById('sheet'),panel=document.getElementById('panel'),lastFocus=null;
   function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
   function open(html,centered,extraClass){
@@ -65,7 +63,6 @@
   sheet.addEventListener('click',function(e){if(e.target.hasAttribute('data-close')||e.target.closest('[data-x]'))close()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sheet.hidden)close()});
 
-  // থিম পরিবর্তন সিস্টেম
   var themeBtn=document.getElementById('themeBtn');
   var themes=[
     {id:'default',name:'Royal Purple',sub:'Default Theme',dot:'#8e64dc'},
@@ -101,13 +98,12 @@
     });
   }
 
-  // কুইক সার্ভিস কার্ড সুইচার
   var services={
     messenger:{
       color:'#0084FF',title:'Messenger Direct',sub:'Facebook Messenger · Fast Chat',tag:'Online',
       desc:'Reach out directly on Messenger for quick inquiries, order updates, and custom project discussions.',
       btn:'Chat on Messenger',url:'https://m.me/',
-      icon:'<svg viewBox="0 0 24 24" fill="#0084FF"><path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17.16.13.26.35.27.57l.05 1.78c.04.57.61.94 1.13.71l1.98-.87c.17-.08.36-.1.55-.06.91.25 1.87.38 2.88.38 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm5.89 7.46l-2.88 4.57c-.46.73-1.44.91-2.13.39l-2.29-1.72a.6.6 0 0 0-.72 0l-3.09 2.35c-.41.31-.95-.18-.67-.62l2.88-4.57c.46-.73 1.44-.91 2.13-.39l2.29 1.72c.21.16.51.16.72 0l3.09-2.35c.41-.31.95.18.67.62z"/></svg>'
+      icon:'<svg viewBox="0 0 24 24" fill="#0084FF"><path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17.16.13.26.35.27.57l.05 1.78c.04.57.61.94 1.13.71l1.98-.87c.17-.08.36-.1.55-.06.91.25 1.87.38 2.88.38 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm5.89 7.46l-2.88 4.57c-.46.73-1.44.91-2.13.39l-2.29-1.72a.6.6 0 00-.72 0l-3.09 2.35c-.41.31-.95-.18-.67-.62l2.88-4.57c.46-.73 1.44-.91 2.13-.39l2.29 1.72c.21.16.51.16.72 0l3.09-2.35c.41-.31.95.18.67.62z"/></svg>'
     },
     whatsapp:{
       color:'#25D366',title:'WhatsApp Direct',sub:'Instant Support · 24/7 Active',tag:'Fast Reply',
@@ -119,7 +115,7 @@
       color:'#229ED9',title:'Telegram Channel & DM',sub:'Official Updates · Direct Chat',tag:'Active',
       desc:'Join our Telegram community for exclusive releases, announcements, and direct private messaging.',
       btn:'Open Telegram',url:'https://t.me/',
-      icon:'<svg viewBox="0 0 24 24" fill="#229ED9"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>'
+      icon:'<svg viewBox="0 0 24 24" fill="#229ED9"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>'
     }
   };
   var srvCard=document.getElementById('serviceCard');
@@ -146,7 +142,6 @@
     });
   });
 
-  // অফিসিয়াল ভিডিও পপআপ প্লেয়ার (assets/video ফোল্ডার সাপোর্টসহ)
   var vidBtn=document.querySelector('.video');
   if(vidBtn){
     vidBtn.addEventListener('click',function(e){
@@ -280,7 +275,6 @@
     });
   }
 
-  // হোয়াটসঅ্যাপ কুইক মেসেজ সেন্ড
   var waForm=document.getElementById('waQuickForm'),waInput=document.getElementById('waQuickMsg');
   if(waForm&&waInput){
     waForm.addEventListener('submit',function(e){
@@ -291,7 +285,6 @@
     });
   }
 
-  // মিউজিক প্লেয়ার কন্ট্রোল (assets/music ফোল্ডার থেকে আসল MP3 সাপোর্টসহ)
   var tracks=[
     {name:'First Song Name',src:'assets/music/song1.mp3',dur:165},
     {name:'Midnight Synth',src:'assets/music/song2.mp3',dur:192},
@@ -432,7 +425,6 @@
   });
   renderPlayer();
 
-  // ব্যাকগ্রাউন্ড পার্টিকেল অ্যানিমেশন
   var cv=document.getElementById('fx'),cx=cv.getContext&&(cv.getContext('2d',{alpha:true,desynchronized:true})||cv.getContext('2d'));
   if(!cx)return;
   var W,H,D=Math.min(devicePixelRatio||1,2),P=[],rafId=0,TOTAL=8,lastTime=0,SPEED=85;
