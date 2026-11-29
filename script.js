@@ -146,19 +146,19 @@
     });
   });
 
-  // অফিসিয়াল ভিডিও পপআপ প্লেয়ার
+  // অফিসিয়াল ভিডিও পপআপ প্লেয়ার (assets/video ফোল্ডার সাপোর্টসহ)
   var vidBtn=document.querySelector('.video');
   if(vidBtn){
     vidBtn.addEventListener('click',function(e){
       e.preventDefault();
       var html=
         '<div class="vm-head">'+
-          '<div class="vm-av"><svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="14" stroke="#824fe0" stroke-opacity=".35" stroke-width="1"/><circle cx="18" cy="18" r="12.5" stroke="#bfabe3" stroke-opacity=".75" stroke-width="1.3" stroke-dasharray="1.4 3" stroke-linecap="round"/></svg></div>'+
+          '<div class="vm-av"><svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="14" stroke="#824fe0" stroke-opacity=".35" stroke-width="1"/><circle cx="18" cy="18" r="13.5" stroke="#bfabe3" stroke-opacity=".55" stroke-width="1.3" stroke-dasharray="1.2 3.2" stroke-linecap="round"/></svg></div>'+
           '<div class="vm-meta"><div class="vm-title-row"><b>FLORA OFFICIAL</b></div><span class="vm-sub">OFFICIAL VIDEO</span></div>'+
           '<button type="button" class="vm-close" data-x aria-label="Close">✕</button>'+
         '</div>'+
         '<div class="vm-stage" id="vmStage">'+
-          '<video id="vmVideo" playsinline preload="metadata" loop></video>'+
+          '<video id="vmVideo" src="assets/video/official.mp4" playsinline preload="metadata" loop></video>'+
           '<div class="vm-poster" id="vmPoster"><div class="vm-poster-glow"></div><div class="vm-poster-badge">-FLORA-<br>SHOWCASE</div><span class="vm-poster-sub">TAP PLAY TO WATCH</span></div>'+
         '</div>'+
         '<div class="vm-prog-area">'+
@@ -179,20 +179,29 @@
         '</div></div>';
       open(html,true,'vid-modal');
 
+      var vmVideo=document.getElementById('vmVideo'),vmPoster=document.getElementById('vmPoster');
       var vmPlay=document.getElementById('vmPlay'),vmPlayIc=document.getElementById('vmPlayIc');
       var vmProgBar=document.getElementById('vmProgBar'),vmProgFill=document.getElementById('vmProgFill');
       var vmCurTime=document.getElementById('vmCurTime'),vmDurTime=document.getElementById('vmDurTime');
       var vmMute=document.getElementById('vmMute'),vmVolTrack=document.getElementById('vmVolTrack'),vmVolFill=document.getElementById('vmVolFill');
       var vmBack5=document.getElementById('vmBack5'),vmFwd5=document.getElementById('vmFwd5');
       var vmSpeed=document.getElementById('vmSpeed'),vmLoop=document.getElementById('vmLoop');
-      var vPlaying=false,vSimSec=1,vSimDur=13,vMuted=false,vVol=1,vLoopOn=true,vSpIdx=0,vSpList=[1,1.25,1.5,2];
+      var vPlaying=false,vSimSec=0,vSimDur=13,vMuted=false,vVol=1,vLoopOn=true,vSpIdx=0,vSpList=[1,1.25,1.5,2],hasRealVid=false;
+
+      vmVideo.addEventListener('loadedmetadata',function(){
+        if(vmVideo.duration&&!isNaN(vmVideo.duration)){hasRealVid=true;vSimDur=vmVideo.duration;syncVmUI()}
+      });
+      vmVideo.addEventListener('error',function(){hasRealVid=false});
 
       function syncVmUI(){
-        vmCurTime.textContent=fmtTime(vSimSec);
-        vmDurTime.textContent=fmtTime(vSimDur);
-        vmProgFill.style.width=Math.min(100,Math.max(0,(vSimSec/vSimDur)*100))+'%';
+        var cur=hasRealVid?vmVideo.currentTime:vSimSec;
+        var dur=hasRealVid?(vmVideo.duration||vSimDur):vSimDur;
+        vmCurTime.textContent=fmtTime(cur);
+        vmDurTime.textContent=fmtTime(dur);
+        vmProgFill.style.width=Math.min(100,Math.max(0,(cur/dur)*100))+'%';
         vmPlay.classList.toggle('is-playing',vPlaying);
         vmPlayIc.innerHTML=vPlaying?'<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>':'<path d="M8 5v14l11-7z"/>';
+        if(hasRealVid&&vPlaying)vmPoster.style.opacity='0';
         vmVolFill.style.width=(vMuted?0:vVol*100)+'%';
         vmMute.innerHTML=vMuted
           ?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>'
@@ -209,10 +218,12 @@
           if(!lastVmTs)lastVmTs=ts;
           var dt=Math.min((ts-lastVmTs)/1000,0.05);
           lastVmTs=ts;
-          vSimSec+=dt*vSpList[vSpIdx];
-          if(vSimSec>=vSimDur){
-            if(vLoopOn)vSimSec=0;
-            else{vSimSec=vSimDur;vPlaying=false;syncVmUI();return}
+          if(!hasRealVid){
+            vSimSec+=dt*vSpList[vSpIdx];
+            if(vSimSec>=vSimDur){
+              if(vLoopOn)vSimSec=0;
+              else{vSimSec=vSimDur;vPlaying=false;syncVmUI();return}
+            }
           }
           syncVmUI();
           window._vmRaf=requestAnimationFrame(stepVm);
@@ -221,18 +232,50 @@
       }
       function toggleVmPlay(){
         vPlaying=!vPlaying;
+        if(hasRealVid){
+          if(vPlaying)vmVideo.play().catch(function(){});
+          else vmVideo.pause();
+        }
         if(vPlaying)startVmLoop();else cancelAnimationFrame(window._vmRaf);
         syncVmUI();
       }
       bindInstantTap(vmPlay,toggleVmPlay);
       document.getElementById('vmStage').addEventListener('click',toggleVmPlay);
-      bindInstantTap(vmBack5,function(){vSimSec=Math.max(0,vSimSec-5);syncVmUI()});
-      bindInstantTap(vmFwd5,function(){vSimSec=Math.min(vSimDur,vSimSec+5);syncVmUI()});
-      bindInstantTap(vmSpeed,function(){vSpIdx=(vSpIdx+1)%vSpList.length;syncVmUI()});
-      bindInstantTap(vmLoop,function(){vLoopOn=!vLoopOn;syncVmUI()});
-      bindInstantTap(vmMute,function(){vMuted=!vMuted;if(!vMuted&&vVol===0)vVol=0.7;syncVmUI()});
-      bindSwipeSlider(vmProgBar,function(ratio){vSimSec=ratio*vSimDur;syncVmUI()});
-      bindSwipeSlider(vmVolTrack,function(ratio){vVol=ratio;vMuted=vVol<=0.01;syncVmUI()});
+      bindInstantTap(vmBack5,function(){
+        if(hasRealVid)vmVideo.currentTime=Math.max(0,vmVideo.currentTime-5);
+        else vSimSec=Math.max(0,vSimSec-5);
+        syncVmUI();
+      });
+      bindInstantTap(vmFwd5,function(){
+        if(hasRealVid)vmVideo.currentTime=Math.min(vmVideo.duration||vSimDur,vmVideo.currentTime+5);
+        else vSimSec=Math.min(vSimDur,vSimSec+5);
+        syncVmUI();
+      });
+      bindInstantTap(vmSpeed,function(){
+        vSpIdx=(vSpIdx+1)%vSpList.length;
+        if(hasRealVid)vmVideo.playbackRate=vSpList[vSpIdx];
+        syncVmUI();
+      });
+      bindInstantTap(vmLoop,function(){
+        vLoopOn=!vLoopOn;
+        if(hasRealVid)vmVideo.loop=vLoopOn;
+        syncVmUI();
+      });
+      bindInstantTap(vmMute,function(){
+        vMuted=!vMuted;if(!vMuted&&vVol===0)vVol=0.7;
+        if(hasRealVid){vmVideo.muted=vMuted;vmVideo.volume=vVol}
+        syncVmUI();
+      });
+      bindSwipeSlider(vmProgBar,function(ratio){
+        if(hasRealVid&&vmVideo.duration)vmVideo.currentTime=ratio*vmVideo.duration;
+        else vSimSec=ratio*vSimDur;
+        syncVmUI();
+      });
+      bindSwipeSlider(vmVolTrack,function(ratio){
+        vVol=ratio;vMuted=vVol<=0.01;
+        if(hasRealVid){vmVideo.volume=vVol;vmVideo.muted=vMuted}
+        syncVmUI();
+      });
       syncVmUI();
     });
   }
@@ -248,9 +291,47 @@
     });
   }
 
-  // মিউজিক প্লেয়ার কন্ট্রোল (120Hz স্মুথ)
-  var tracks=[{name:'First Song Name',dur:165},{name:'Midnight Synth',dur:192},{name:'Violet Horizon',dur:148}];
-  var tIdx=0,playing=false,sec=20,muted=false,vol=0.78,loopOn=true,speeds=[1,1.25,1.5,2],spIdx=0;
+  // মিউজিক প্লেয়ার কন্ট্রোল (assets/music ফোল্ডার থেকে আসল MP3 সাপোর্টসহ)
+  var tracks=[
+    {name:'First Song Name',src:'assets/music/song1.mp3',dur:165},
+    {name:'Midnight Synth',src:'assets/music/song2.mp3',dur:192},
+    {name:'Violet Horizon',src:'assets/music/song3.mp3',dur:148}
+  ];
+  var tIdx=0,playing=false,sec=0,muted=false,vol=0.78,loopOn=true,speeds=[1,1.25,1.5,2],spIdx=0;
+  var audioEl=new Audio(),hasRealAudio=false;
+  audioEl.preload='metadata';
+  audioEl.volume=vol;
+
+  function loadAudioTrack(idx){
+    tIdx=(idx+tracks.length)%tracks.length;
+    hasRealAudio=false;
+    sec=0;
+    audioEl.src=tracks[tIdx].src;
+    audioEl.playbackRate=speeds[spIdx];
+    audioEl.muted=muted;
+    audioEl.volume=vol;
+    if(playing){
+      audioEl.play().then(function(){hasRealAudio=true}).catch(function(){hasRealAudio=false});
+    }
+  }
+  audioEl.addEventListener('loadedmetadata',function(){
+    if(audioEl.duration&&!isNaN(audioEl.duration)){
+      hasRealAudio=true;
+      tracks[tIdx].dur=audioEl.duration;
+      renderPlayer();
+    }
+  });
+  audioEl.addEventListener('ended',function(){
+    if(loopOn){
+      audioEl.currentTime=0;
+      audioEl.play().catch(function(){});
+    }else{
+      loadAudioTrack(tIdx+1);
+    }
+  });
+  audioEl.addEventListener('error',function(){hasRealAudio=false});
+  loadAudioTrack(0);
+
   var pFill=document.getElementById('pFill'),pPlay=document.getElementById('pPlay'),pPlayIc=document.getElementById('pPlayIc');
   var pTitle=document.getElementById('pTitle'),pTime=document.getElementById('pTime');
   var pVolTrack=document.getElementById('pVolTrack'),pVolFill=document.getElementById('pVolFill');
@@ -260,9 +341,11 @@
   function fmtTime(s){var m=Math.floor(s/60),r=Math.floor(s%60);return m+':'+(r<10?'0':'')+r}
   function renderPlayer(){
     var tr=tracks[tIdx];
+    var curSec=hasRealAudio?audioEl.currentTime:sec;
+    var durSec=hasRealAudio?(audioEl.duration||tr.dur):tr.dur;
     if(pTitle)pTitle.textContent=tr.name;
-    if(pTime)pTime.textContent=fmtTime(sec)+' / '+fmtTime(tr.dur);
-    if(pFill)pFill.style.width=Math.min(100,Math.max(0,(sec/tr.dur)*100))+'%';
+    if(pTime)pTime.textContent=fmtTime(curSec)+' / '+fmtTime(durSec);
+    if(pFill)pFill.style.width=Math.min(100,Math.max(0,(curSec/durSec)*100))+'%';
     if(pPlay)pPlay.classList.toggle('is-playing',playing);
     if(pPlayIc)pPlayIc.innerHTML=playing?'<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>':'<path d="M8 5v14l11-7z"/>';
     if(pVolFill)pVolFill.style.width=(muted?0:vol*100)+'%';
@@ -278,8 +361,10 @@
       if(!lastAudioTs)lastAudioTs=ts;
       var dt=Math.min((ts-lastAudioTs)/1000,0.05);
       lastAudioTs=ts;
-      sec+=dt*speeds[spIdx];
-      if(sec>=tracks[tIdx].dur){sec=0;if(!loopOn)tIdx=(tIdx+1)%tracks.length}
+      if(!hasRealAudio){
+        sec+=dt*speeds[spIdx];
+        if(sec>=tracks[tIdx].dur){sec=0;if(!loopOn)loadAudioTrack(tIdx+1)}
+      }
       renderPlayer();
       pRaf=requestAnimationFrame(tickAudio);
     }
@@ -300,20 +385,51 @@
     el.addEventListener('pointerup',endDrag);
     el.addEventListener('pointercancel',endDrag);
   }
-  bindInstantTap(pPlay,function(){playing=!playing;if(playing)startTimer();else cancelAnimationFrame(pRaf);renderPlayer()});
-  bindInstantTap(pBack5,function(){sec=Math.max(0,sec-5);renderPlayer()});
-  bindInstantTap(pFwd5,function(){sec=Math.min(tracks[tIdx].dur,sec+5);renderPlayer()});
-  bindInstantTap(pSpeed,function(){spIdx=(spIdx+1)%speeds.length;renderPlayer()});
+  bindInstantTap(pPlay,function(){
+    playing=!playing;
+    if(playing){
+      audioEl.play().then(function(){hasRealAudio=true}).catch(function(){hasRealAudio=false});
+      startTimer();
+    }else{
+      audioEl.pause();
+      cancelAnimationFrame(pRaf);
+    }
+    renderPlayer();
+  });
+  bindInstantTap(pBack5,function(){
+    if(hasRealAudio)audioEl.currentTime=Math.max(0,audioEl.currentTime-5);
+    else sec=Math.max(0,sec-5);
+    renderPlayer();
+  });
+  bindInstantTap(pFwd5,function(){
+    if(hasRealAudio)audioEl.currentTime=Math.min(audioEl.duration||tracks[tIdx].dur,audioEl.currentTime+5);
+    else sec=Math.min(tracks[tIdx].dur,sec+5);
+    renderPlayer();
+  });
+  bindInstantTap(pSpeed,function(){
+    spIdx=(spIdx+1)%speeds.length;
+    audioEl.playbackRate=speeds[spIdx];
+    renderPlayer();
+  });
   bindInstantTap(pLoop,function(){loopOn=!loopOn;renderPlayer()});
   bindInstantTap(pMute,function(){
     muted=!muted;if(!muted&&vol===0)vol=0.5;
+    audioEl.muted=muted;audioEl.volume=vol;
     if(pMute)pMute.innerHTML=muted
       ?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>'
       :'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
     renderPlayer();
   });
-  bindSwipeSlider(pTrack,function(ratio){sec=ratio*tracks[tIdx].dur;renderPlayer()});
-  bindSwipeSlider(pVolTrack,function(ratio){vol=ratio;muted=vol<=0.01;renderPlayer()});
+  bindSwipeSlider(pTrack,function(ratio){
+    if(hasRealAudio&&audioEl.duration)audioEl.currentTime=ratio*audioEl.duration;
+    else sec=ratio*tracks[tIdx].dur;
+    renderPlayer();
+  });
+  bindSwipeSlider(pVolTrack,function(ratio){
+    vol=ratio;muted=vol<=0.01;
+    audioEl.volume=vol;audioEl.muted=muted;
+    renderPlayer();
+  });
   renderPlayer();
 
   // ব্যাকগ্রাউন্ড পার্টিকেল অ্যানিমেশন
