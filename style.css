@@ -204,6 +204,7 @@ button { font: inherit; color: inherit; }
   background: radial-gradient(circle at 30% 25%, rgba(130, 79, 224, .28), rgba(24, 10, 51, .35) 75%);
   border: 1.5px solid rgba(173, 140, 235, .45);
   box-shadow: 0 0 12px rgba(143, 98, 227, .5);
+  margin-top: -3px;
 }
 
 .avatar img,
@@ -215,23 +216,7 @@ button { font: inherit; color: inherit; }
   display: block;
 }
 
-.avatar::before,
-.ch-ic::before,
-.wa-av::before,
-.topup-ic::before {
-  content: "";
-  position: absolute;
-  inset: -1.5px;
-  border-radius: 50%;
-  padding: 1.5px;
-  pointer-events: none;
-  background: conic-gradient(from var(--v-ang), transparent 0deg, transparent 210deg, rgba(156, 116, 230, .5) 280deg, #d8cdee 355deg, transparent 360deg);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  will-change: transform;
-  animation: borderOrbit 2.8s linear infinite;
-}
+.avatar::before { display: none; }
 
 .avatar svg {
   position: absolute;
