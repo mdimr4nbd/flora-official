@@ -73,7 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ৬. মিউজিক প্লেয়ার (Web Audio API সিন্থ ট্র্যাক + ১২০Hz প্রোগ্রেস)
+  // ৬. মিউজিক প্লেয়ার (১২০Hz প্রোগ্রেস)
   const tracks = [
     { title: 'Flora Dark Ambient', duration: 165 },
     { title: 'Emerald Midnight 120Hz', duration: 192 },
