@@ -213,7 +213,7 @@ button { font: inherit; color: inherit; }
   object-fit: cover;
   border-radius: 50%;
   display: block;
-  transform: translateY(-8px) scale(1.12);
+  transform: translateY(-6px) scale(1.12);
 }
 
 .avatar::before { display: none; }
