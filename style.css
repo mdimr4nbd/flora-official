@@ -204,7 +204,7 @@ button { font: inherit; color: inherit; }
   background: radial-gradient(circle at 30% 25%, rgba(130, 79, 224, .28), rgba(24, 10, 51, .35) 75%);
   border: 1.5px solid rgba(173, 140, 235, .45);
   box-shadow: 0 0 12px rgba(143, 98, 227, .5);
-  margin-top: -5px;
+  margin-top: -10px;
 }
 
 .avatar img,
