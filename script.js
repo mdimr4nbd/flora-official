@@ -1,4 +1,16 @@
 (function(){
+  // পেজ রিলোড করলে সবসময় একদম উপরে (Top) থেকে শুরু হবে
+  if('scrollRestoration' in history){
+    history.scrollRestoration='manual';
+  }
+  window.scrollTo(0,0);
+  window.addEventListener('beforeunload',function(){
+    window.scrollTo(0,0);
+  });
+  window.addEventListener('pageshow',function(){
+    window.scrollTo(0,0);
+  });
+
   // ফুল ওয়েবসাইট ল্যান্ডিং ও স্ক্রল রিভিল অ্যানিমেশন
   var revTargets=document.querySelectorAll('.p-hero,.player-card,.p-pills-3,.topup-box,.sec-cap,.wa-widget,.ch-row,.video,.code,.gear-head,.gear-card,footer');
   revTargets.forEach(function(el,idx){
@@ -13,7 +25,10 @@
       if(r.top<vh+40)el.classList.add('in');
     });
   }
-  requestAnimationFrame(function(){requestAnimationFrame(revealVisible)});
+  requestAnimationFrame(function(){
+    window.scrollTo(0,0);
+    requestAnimationFrame(revealVisible);
+  });
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(entries){
       entries.forEach(function(ent){
