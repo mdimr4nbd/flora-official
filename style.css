@@ -1,3 +1,12 @@
+/* লোকাল ফন্ট সেটআপ (ইনস্ট্যান্ট রেন্ডারিং) */
+@font-face {
+  font-family: 'Rubik Wet Paint';
+  src: url('Rubik-Wet-Paint.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* মূল কালার ও ফন্ট সেটআপ */
 :root{
   --bg:#21123d;
@@ -10,7 +19,6 @@
   --cyan:#7e4fd6;
   --f-display:"Orbitron","Exo 2",system-ui,sans-serif;
   --f-body:"Exo 2",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-serif:"Instrument Serif","Times New Roman",serif;
   --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
   --ease-premium:cubic-bezier(.22,1,.36,1);
   color-scheme:dark;
