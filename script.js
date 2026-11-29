@@ -10,18 +10,20 @@
     window.scrollTo(0,0);
   });
 
-  // দ্রুত লোডিং ও ইনস্ট্যান্ট অ্যানিমেশনের জন্য অপ্টিমাইজড রিভিল
+  // আগের মতো ঢেউ আকারের (staggered wave) অ্যানিমেশন + নিচের আইটেমগুলোর দ্রুত লোডিং
   var revTargets=document.querySelectorAll('.p-hero,.player-card,.p-pills-3,.topup-box,.sec-cap,.wa-widget,.ch-row,.video,.code,.gear-head,.gear-card,footer');
   revTargets.forEach(function(el,idx){
     el.classList.add('rv');
-    el.style.setProperty('--d',Math.min(idx*35,350)+'ms');
+    // ওপরের আইটেমগুলো স্মুথ ঢেউয়ের মতো আসবে, এবং নিচের আইটেমগুলো ৩৫০ms-এর মধ্যেই দ্রুত চলে আসবে
+    el.style.setProperty('--d',Math.min(idx*32,350)+'ms');
   });
   function revealVisible(){
     var vh=window.innerHeight||800;
     revTargets.forEach(function(el){
       if(el.classList.contains('in'))return;
       var r=el.getBoundingClientRect();
-      if(r.top<vh+80)el.classList.add('in');
+      // নিচের আইটেমগুলো স্ক্রল করার আগেই দ্রুত ট্রিগার হওয়ার জন্য +220px বাফার
+      if(r.top<vh+220)el.classList.add('in');
     });
   }
   requestAnimationFrame(function(){
@@ -36,12 +38,13 @@
           io.unobserve(ent.target);
         }
       });
-    },{threshold:0.02,rootMargin:'0px 0px 50px 0px'});
+    },{threshold:0.01,rootMargin:'0px 0px 220px 0px'});
     revTargets.forEach(function(el){io.observe(el)});
   }else{
     window.addEventListener('scroll',revealVisible,{passive:true});
   }
-  setTimeout(function(){revTargets.forEach(function(el){el.classList.add('in')})},500);
+  // সব সেকশন সর্বোচ্চ ৪৫০ms-এর মধ্যে নিশ্চিতভাবে লোড হয়ে যাবে
+  setTimeout(function(){revTargets.forEach(function(el){el.classList.add('in')})},450);
 
   var sheet=document.getElementById('sheet'),panel=document.getElementById('panel'),lastFocus=null;
   function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
