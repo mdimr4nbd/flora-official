@@ -199,8 +199,8 @@ button {
 
 .avatar {
   position: relative;
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   overflow: hidden;
   flex: none;
@@ -212,10 +212,10 @@ button {
   box-shadow: 0 0 12px rgba(143, 98, 227, .5);
 }
 
-/* হেডার ও প্রোফাইল লোগো (দুই কোণা বর্ডারের সাথে লেগে থাকবে এবং মাথার ওপরে হালকা ফাঁকা থাকবে) */
+/* হেডার ও প্রোফাইল লোগো (হালকা বড় এবং মাথার ওপরে সুন্দর ফাঁকা রেখে নিচে বর্ডারের সাথে মিলানো) */
 .avatar img, .p-pic img {
   width: 100%;
-  height: 92%;
+  height: 94%;
   object-fit: cover;
   object-position: center bottom;
   transform: scaleX(1.04);
@@ -303,8 +303,8 @@ main {
 
 .p-ring {
   position: relative;
-  width: 136px;
-  height: 136px;
+  width: 142px;
+  height: 142px;
   margin: 0 auto;
   display: grid;
   place-items: center;
@@ -323,8 +323,8 @@ main {
 .p-pic {
   position: relative;
   z-index: 1;
-  width: 102px;
-  height: 102px;
+  width: 108px;
+  height: 108px;
   border-radius: 50%;
   overflow: hidden;
   border: 2px solid rgba(191, 171, 227, .75);
