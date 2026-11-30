@@ -42,10 +42,12 @@
     themes: [
       { id: 'default', name: 'Royal Purple', sub: 'Default Theme', dot: '#8e64dc' },
       { id: 't-dark', name: 'Obsidian Dark', sub: 'Stealth Monochrome', dot: '#27272a' },
+      { id: 't-green', name: 'Emerald Mint', sub: 'Matrix Glow', dot: '#10b981' },
+      { id: 't-cyan', name: 'Cyber Cyan', sub: 'Ocean Neon', dot: '#06b6d4' },
       { id: 't-pink', name: 'Neon Pink', sub: 'Vibrant Magenta', dot: '#ec4899' },
-      { id: 't-rose', name: 'Crimson Rose', sub: 'Deep Ruby Glow', dot: '#e11d48' },
-      { id: 't-violet', name: 'Electric Indigo', sub: 'Cyber Violet', dot: '#6366f1' },
-      { id: 't-green', name: 'Emerald Mint', sub: 'Matrix Glow', dot: '#10b981' }
+      { id: 't-rose', name: 'Crimson Rose', sub: 'Deep Ruby Glow', dot: '#f43f5e' },
+      { id: 't-gold', name: 'Sunset Gold', sub: 'Royal Amber', dot: '#f59e0b' },
+      { id: 't-violet', name: 'Electric Indigo', sub: 'Cyber Violet', dot: '#6366f1' }
     ]
   };
 
