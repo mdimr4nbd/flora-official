@@ -199,20 +199,21 @@ button { font: inherit; color: inherit; }
   border-radius: 50%;
   overflow: hidden;
   flex: none;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
   background: radial-gradient(circle at 30% 25%, rgba(130, 79, 224, .28), rgba(24, 10, 51, .35) 75%);
   border: 1.5px solid rgba(173, 140, 235, .45);
   box-shadow: 0 0 12px rgba(143, 98, 227, .5);
 }
 
-/* হেডার ও প্রোফাইল লোগো (সার্কেলের ভেতরে ছোট করে বসানো) */
+/* হেডার ও প্রোফাইল লোগো (ছোট করে নিচে একদম বর্ডারের সাথে লেগে বসানো, নিচে ফাঁকা থাকবে না) */
 .avatar img,
 .p-pic img {
-  width: 80%;
-  height: 80%;
+  width: 86%;
+  height: 86%;
   object-fit: contain;
-  border-radius: 50%;
+  object-position: bottom center;
   display: block;
 }
 
@@ -304,8 +305,9 @@ main {
   overflow: hidden;
   border: 2px solid rgba(191, 171, 227, .75);
   background: radial-gradient(circle at 30% 25%, rgba(130, 79, 224, .28), rgba(24, 10, 51, .35) 75%);
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
   box-shadow: 0 0 24px rgba(130, 79, 224, .45), inset 0 0 16px rgba(168, 133, 233, .2);
 }
 
