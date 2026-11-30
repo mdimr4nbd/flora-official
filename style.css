@@ -207,11 +207,11 @@ button { font: inherit; color: inherit; }
   box-shadow: 0 0 12px rgba(143, 98, 227, .5);
 }
 
-/* হেডার ও প্রোফাইল লোগো (ছোট করে নিচে একদম বর্ডারের সাথে লেগে বসানো, নিচে ফাঁকা থাকবে না) */
+/* হেডার ও প্রোফাইল লোগো (আরেকটু বড় করে নিচে একদম বর্ডারের সাথে লেগে বসানো) */
 .avatar img,
 .p-pic img {
-  width: 86%;
-  height: 86%;
+  width: 94%;
+  height: 94%;
   object-fit: contain;
   object-position: bottom center;
   display: block;
