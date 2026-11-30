@@ -206,16 +206,14 @@ button { font: inherit; color: inherit; }
   box-shadow: 0 0 12px rgba(143, 98, 227, .5);
 }
 
-/* হেডার ও প্রোফাইল লোগো (একদম সেন্টার ও পারফেক্ট ফ্রেমিং) */
+/* হেডার ও প্রোফাইল লোগো (সার্কেলের ভেতরে ছোট করে বসানো) */
 .avatar img,
 .p-pic img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 22%;
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
   border-radius: 50%;
   display: block;
-  transform: scale(1.04);
 }
 
 .avatar::before { display: none; }
