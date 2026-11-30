@@ -212,13 +212,13 @@ button {
   box-shadow: 0 0 12px rgba(143, 98, 227, .5);
 }
 
-/* হেডার ও প্রোফাইল লোগো (দুই কোণা সার্কেল বর্ডারের ভেতরে সুন্দরভাবে মিলে থাকবে, কিন্তু মাথা কেটে যাবে না) */
+/* হেডার ও প্রোফাইল লোগো (দুই কোণা বর্ডারের সাথে লেগে থাকবে এবং মাথার ওপরে হালকা ফাঁকা থাকবে) */
 .avatar img, .p-pic img {
   width: 100%;
-  height: 100%;
+  height: 92%;
   object-fit: cover;
   object-position: center bottom;
-  transform: scale(1.02);
+  transform: scaleX(1.04);
   transform-origin: bottom center;
   display: block;
 }
